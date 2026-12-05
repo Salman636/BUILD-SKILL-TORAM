@@ -84,12 +84,12 @@ document.addEventListener("DOMContentLoaded", function () {
         container.style.display = "";
         const canvas = container.querySelector("canvas");
         const ctx = canvas.getContext("2d");
-        const size = canvasSizes[skillId] || defaultSize;
-        canvas.width = size.width;
-        canvas.height = size.height;
-
-
         const images = skillImages[skillId];
+
+        // Ukuran canvas otomatis: 75px dari gambar paling kanan dan paling bawah
+        canvas.width = Math.max(...images.map(img => img.x)) + 75;
+        canvas.height = Math.max(...images.map(img => img.y)) + 75;
+
         const allConnections = [...skillConnections[skillId].lines, ...skillConnections[skillId].splits];
 
         if (!globalSkillLevels[skillId]) {
