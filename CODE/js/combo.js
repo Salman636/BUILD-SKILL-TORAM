@@ -398,6 +398,16 @@ const skills = {
         { src: "/IMG/SKILL/BUFF_SKILL/NECROMENCER/skullshaker.png", name: "Skull Shaker" },
         { src: "/IMG/SKILL/BUFF_SKILL/NECROMENCER/hazzardstrike.png", name: "Hazzard Strike" },
     ],
+    Phalanx: [
+        { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/shield_lancer.png", name: "Shield Lancer" },
+        { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/sharp_riposte.png", name: "Sharp Riposte" },
+        { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/dragon_leap.png", name: "Dragon Leap" },
+        { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/revo_shields.png", name: "Revo Shields" },
+        { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/assalut_lance.png", name: "Assalut Lance" },
+        { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/mighty_charge.png", name: "Mighty Charge" },
+        { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/rampart.png", name: "Rampart" },
+        { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/fatebreaker.png", name: "Fate Breaker" },
+    ],
     Support: [{ src: "/IMG/SKILL/ASSIST_SKILL/SUPPORT/sanctuary.png", name: "Sanctuary" }],
     Minstrel: [
         { src: "/IMG/SKILL/ASSIST_SKILL/MINSTREL/healing.png", name: "Healing Song" },

@@ -38,6 +38,24 @@ document.querySelectorAll(".stat div").forEach(div => {
 
 // weap skill
 document.addEventListener("DOMContentLoaded", function () {
+  // Buat container skill tree otomatis dari menu sidebar (.submenu a[href="#Nama"]).
+  // Judul default: "<Nama> Skill Tree". Untuk judul lain, tambahkan data-title di link menu.
+  const skillTree = document.querySelector(".skill_tree");
+  document.querySelectorAll('.submenu a[href^="#"]').forEach(link => {
+    const id = link.getAttribute("href").substring(1);
+    if (!id || document.getElementById("canvas_" + id)) return;
+
+    const container = document.createElement("div");
+    container.id = "canvas_" + id;
+    container.className = "canvasContainer";
+
+    const title = document.createElement("h3");
+    title.textContent = link.dataset.title || id + " Skill Tree";
+    container.appendChild(title);
+
+    skillTree.appendChild(container);
+  });
+
   // Semua skill container
   const containers = document.querySelectorAll(".canvasContainer");
 
