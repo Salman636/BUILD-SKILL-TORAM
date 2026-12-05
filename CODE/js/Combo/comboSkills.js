@@ -300,7 +300,6 @@ const skills = {
         { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/revo_shields.png", name: "Revo Shields" },
         { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/assalut_lance.png", name: "Assalut Lance" },
         { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/mighty_charge.png", name: "Mighty Charge" },
-        { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/rampart.png", name: "Rampart" },
         { src: "/IMG/SKILL/BUFF_SKILL/PHALANX/fatebreaker.png", name: "Fate Breaker" },
     ],
     Support: [{ src: "/IMG/SKILL/ASSIST_SKILL/SUPPORT/sanctuary.png", name: "Sanctuary" }],
