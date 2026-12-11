@@ -1,4 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Quicksand:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* =====================================================
+   LUCIS CAELUM - BUILD SKILL
+   Dark Grey + Blue Neon | Responsive
+   CSS only: tidak mengubah JavaScript / fitur.
+===================================================== */
+
+:root {
+    --bs-bg: #10151d;
+    --bs-panel: #182230;
+    --bs-panel-2: #202d3d;
+    --bs-panel-3: #26364a;
+    --bs-blue: #398cff;
+    --bs-blue-light: #62c5ff;
+    --bs-text: #edf3fa;
+    --bs-muted: #aebbc9;
+    --bs-border: rgba(151, 177, 204, .20);
+    --bs-shadow: 0 12px 32px rgba(0, 0, 0, .20);
+}
 
 *,
 *::before,
@@ -6,648 +25,899 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+    width: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
 body {
-    height: 100vh;
-    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
     margin: 0;
-    background-color: rgb(39, 38, 38);
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
+    color: var(--bs-text);
+    background:
+        radial-gradient(ellipse at 85% 8%, rgba(57, 140, 255, .10), transparent 34rem),
+        var(--bs-bg);
+    font-family: 'Quicksand', sans-serif;
 }
 
-header.navbar-container {
-    margin-top: 10px;
-    max-width: 1200px;
-    width: 100%;
-    margin-inline: auto;
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    touch-action: manipulation;
+}
+
+
+/* ========================= HEADER ========================= */
+
+.contact-navbar {
+    width: min(1160px, calc(100% - 40px));
+    min-height: 78px;
+    margin: 18px auto 0;
+    padding: 12px 22px;
     display: flex;
-    justify-content: space-around;
     align-items: center;
-    box-shadow: 0 2px 8px 2px rgb(8, 107, 255);
-    border-radius: 99px;
-    padding: 20px;
-    padding-block: 1rem;
-    z-index: 999;
-    position: relative;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid rgba(151, 177, 204, .2);
+    border-radius: 18px;
+    background: rgba(24, 35, 51, .9);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+    backdrop-filter: blur(14px);
 }
 
-header.navbar-container .logo img {
-    width: 250px;
+.contact-brand {
+    flex: 0 0 auto;
+    color: #e5edf7;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: .045em;
+    text-shadow: 0 0 7px rgba(98, 197, 255, .2);
 }
 
+.contact-brand strong {
+    color: #62c5ff;
+    font-weight: 700;
+    text-shadow: 0 0 7px rgba(98, 197, 255, .3);
+}
 
-/* Menu utama */
-header.navbar-container .nav-list ul {
-    padding-left: 0;
+.contact-nav {
     display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.contact-nav a {
+    min-height: 44px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 2rem 1rem;
-}
-
-header.navbar-container .nav-list li {
-    list-style-type: none;
-    position: relative;
-}
-
-header.navbar-container .nav-list li a {
+    border-radius: 10px;
+    color: #aebbc9;
     text-decoration: none;
+    font-size: .92rem;
+    font-weight: 700;
+    transition: color .2s ease, background .2s ease;
 }
 
-header.navbar-container .nav-list li a span {
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: white;
-    padding: .5rem 1.5rem;
-    border-radius: 999px;
-    transition: all .2s ease-in-out;
+.contact-nav a:hover,
+.contact-nav a.active {
+    color: #edf3fa;
+    background: rgba(57, 140, 255, .14);
 }
 
-/* Hover effect */
-header.navbar-container .nav-list li a span:hover {
-    background-color: rgb(8, 107, 255);
-    color: white;
+.contact-nav a.active {
+    box-shadow: inset 0 0 0 1px rgba(66, 165, 255, .22);
 }
 
-/* Dropdown */
-header.navbar-container .dropdown .dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 160px;
-    margin-top: .5rem;
-    background-color: rgb(39, 38, 38);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    border-radius: 12px;
-    overflow: hidden;
-    z-index: 1000;
-    padding: 0;
+/* TABLET */
+@media (max-width: 820px) {
+    .contact-navbar {
+        flex-direction: column;
+        gap: 9px;
+        padding: 14px;
+    }
+
+    .contact-nav {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
-header.navbar-container .dropdown .dropdown-content li {
-    width: 100%;
+/* MOBILE */
+@media (max-width: 560px) {
+    .contact-navbar {
+        width: calc(100% - 24px);
+        margin-top: 12px;
+        border-radius: 15px;
+    }
+
+    .contact-brand {
+        font-size: 1.55rem;
+    }
+
+    .contact-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px;
+    }
+
+    .contact-nav a {
+        min-height: 43px;
+        padding: 0 7px;
+        font-size: .85rem;
+    }
 }
 
-header.navbar-container .dropdown .dropdown-content li a {
-    display: block;
-    padding: .7rem 1rem;
-    text-decoration: none;
-    color: white;
-    transition: background 0.2s ease-in-out;
-}
 
-header.navbar-container .dropdown .dropdown-content li a:hover {
-    background-color: rgb(8, 107, 255);
-    color: white;
-}
+/* ========================= MAIN ========================= */
 
-/* Hover untuk buka submenu */
-header.navbar-container .dropdown:hover .dropdown-content {
-    display: block;
-}
-
-main {
-    max-width: 1500px;
-    width: 100%;
-    margin: auto;
-    color: white;
+main.sim {
+    flex: 1 0 auto;
+    width: min(1320px, calc(100% - 40px));
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 0 100px;
+    color: var(--bs-text);
 }
 
 .sim h1 {
-    margin: -3px;
+    margin: 0 0 20px;
+    color: var(--bs-text);
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: .01em;
 }
 
-/* deskripsi */
+/* Panel utama: Deskripsi, Stat, Image, Skill */
 .des,
 .stt,
 .image,
 .skl {
-    box-shadow: 0 2px 8px 2px rgb(8, 107, 255);
+    min-width: 0;
+    margin: 22px 0;
+    padding: clamp(18px, 2.5vw, 28px);
+    border: 1px solid var(--bs-border);
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(27, 39, 55, .96), rgba(21, 31, 45, .96));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+}
+
+/* ========================= DESKRIPSI ========================= */
+
+.des label {
+    display: inline-block;
+    margin: 0 0 8px;
+    color: var(--bs-muted);
+    font-size: .92rem;
+    font-weight: 700;
+}
+
+.des input[type="text"],
+.des textarea {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    color: var(--bs-text);
+    border: 1px solid var(--bs-border);
     border-radius: 10px;
-    margin: 25px;
-    padding: 20px;
+    outline: none;
+    background: #101923;
+    font-size: .96rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
 
 .des input[type="text"] {
-    width: 250px;
-    max-width: 300px;
-    padding: 6px;
-    font-size: 14px;
-    box-sizing: border-box;
+    min-height: 46px;
 }
 
 .des textarea {
-    width: 900px;
-    height: 120px;
-    padding: 6px;
-    font-size: 14px;
-    box-sizing: border-box;
-    border-radius: 10px;
-    resize: none;
+    min-height: 112px;
+    resize: vertical;
+    line-height: 1.6;
 }
 
-/* stat */
+.des input:focus,
+.des textarea:focus {
+    border-color: rgba(98, 197, 255, .75);
+    box-shadow: 0 0 0 3px rgba(57, 140, 255, .12);
+}
+
+/* ========================= STAT ========================= */
+
 .stat {
-    background-color: black;
-    color: white;
-    width: 1000px;
-    height: 100%;
-    margin: auto;
-    font-size: 17px;
-    border-radius: 5px;
-    padding: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(15px, 2.5vw, 24px);
+    color: var(--bs-text);
+    border: 1px solid var(--bs-border);
+    border-radius: 13px;
+    background: #111a26;
+    font-size: .96rem;
 }
 
 .stat div {
     display: flex;
     align-items: center;
-    margin-bottom: 5px;
-    position: relative;
+    gap: 14px;
+    min-width: 0;
+    margin-bottom: 13px;
+}
+
+.stat div:last-child {
+    margin-bottom: 0;
 }
 
 .name_stat {
-    width: 60px;
-    margin-right: 10px;
+    flex: 0 0 62px;
+    width: 62px;
+    margin: 0;
+    color: var(--bs-blue-light);
+    font-size: .9rem;
+    font-weight: 700;
 }
 
 select.name_stat {
-    height: 24px;
-    padding: 2px 4px;
-    background-color: black;
-    color: white;
-    border-radius: 4px;
+    min-height: 38px;
+    padding: 6px 8px;
+    color: var(--bs-text);
+    border: 1px solid var(--bs-border);
+    border-radius: 8px;
+    background: #202d3d;
 }
 
 .stat div input[type="range"] {
-    flex: 1;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 40px;
+    accent-color: var(--bs-blue);
+    cursor: pointer;
 }
 
-.stat div output {
-    width: 30px;
-    text-align: right;
-    margin-left: 10px;
-    color: white;
-}
-
-input[type="number"] {
-    width: 60px;
-    padding: 4px;
+.stat div input[type="number"] {
+    flex: 0 0 66px;
+    width: 66px;
+    min-height: 38px;
+    padding: 6px;
     text-align: center;
-    border-radius: 5px;
-    background: black;
-    color: white;
+    color: var(--bs-text);
+    border: 1px solid var(--bs-border);
+    border-radius: 8px;
+    outline: none;
+    background: #202d3d;
 }
 
-/* skill */
+.stat div input[type="number"]:focus,
+select:focus-visible {
+    border-color: var(--bs-blue-light);
+    outline: 2px solid rgba(57, 140, 255, .15);
+}
+
+/* ========================= IMAGE UPLOAD ========================= */
+
+.image .container {
+    margin-top: 8px;
+    padding: 0;
+}
+
+#upload {
+    max-width: 100%;
+    padding: 10px;
+    color: var(--bs-muted);
+    border: 1px dashed rgba(98, 197, 255, .4);
+    border-radius: 10px;
+    background: rgba(16, 25, 35, .7);
+}
+
+#gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#gallery .item {
+    min-width: 0;
+    padding: 7px;
+    border: 1px solid var(--bs-border);
+    border-radius: 10px;
+    background: #111a26;
+}
+
+#gallery .item img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 7px;
+    object-fit: contain;
+}
+
+/* Modal/crop tetap memakai aturan khusus dari image.css.
+   Bagian ini hanya menyamakan warna tombol crop jika ada. */
+#save-crop {
+    border-color: var(--bs-blue) !important;
+    background: #172b43 !important;
+    color: var(--bs-blue-light) !important;
+}
+
+#save-crop:hover,
+#save-crop:active {
+    background: var(--bs-blue) !important;
+    color: #fff !important;
+}
+
+/* ========================= SKILL PANEL ========================= */
+
 .skl {
-    font-size: 17px;
-    display: flex;
-    flex-direction: column;
-    overflow-x: auto;
+    overflow: hidden;
 }
 
 .skill_set {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: minmax(210px, 245px) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    min-width: 0;
 }
 
+/* Sidebar kategori skill */
 .skill_name {
-    width: 250px;
-    background-color: rgb(8, 107, 255);
-    color: white;
-    height: 450px;
-    padding: 10px;
-    box-sizing: border-box;
-    border-radius: 5px;
+    width: 100%;
+    max-height: 680px;
+    padding: 15px;
     overflow-y: auto;
+    overflow-x: hidden;
+    color: var(--bs-text);
+    border: 1px solid var(--bs-border);
+    border-radius: 13px;
+    background: #111a26;
+    scrollbar-width: thin;
+    scrollbar-color: #42658b #172333;
 }
 
 .skill_name h4 {
-    margin: 3px;
-    font-size: 20px;
-    color: black;
-    font-weight: bold;
+    margin: 2px 0 13px;
+    padding: 0 0 13px;
+    color: var(--bs-blue-light);
+    border-bottom: 1px solid var(--bs-border);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
 }
 
 .skill_name ul {
-    list-style: none;
-    padding-left: 0;
     margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .skill_name li {
     position: relative;
+    min-width: 0;
 }
 
 .skill_name a.nested {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 10px;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 45px;
+    padding: 10px 11px;
+    color: var(--bs-text);
+    border-radius: 9px;
     text-decoration: none;
-    color: white;
+    font-size: .91rem;
+    font-weight: 700;
     cursor: pointer;
-    font-weight: bold;
+    transition: background .2s ease, color .2s ease;
 }
 
-.skill_name a.nested:hover {
-    background-color: rgb(0, 48, 65);
-    border-radius: 5px;
+.skill_name a.nested:hover,
+.skill_name a.nested.active {
+    color: #fff;
+    background: rgba(57, 140, 255, .17);
 }
 
 .skill_name a.nested::after {
-    content: ">";
-    transition: transform 0.2s;
+    content: "+";
+    color: var(--bs-blue-light);
+    font-size: 1.1rem;
+    transition: transform .2s ease;
 }
 
 .skill_name a.nested.active::after {
-    content: "v";
+    content: "−";
 }
 
 .skill_name .submenu {
     display: none;
-    margin-left: 25px;
-    padding-left: 15px;
-    border-left: 3px dashed #ccc;
+    margin: 3px 0 8px 9px;
+    padding: 4px 0 4px 12px;
+    border-left: 2px solid rgba(98, 197, 255, .3);
 }
 
 .skill_name .submenu a {
     display: block;
-    padding: 6px 0;
-    color: #eee;
+    padding: 8px 9px;
+    color: var(--bs-muted);
+    border-radius: 7px;
     text-decoration: none;
+    font-size: .84rem;
+    line-height: 1.35;
+    transition: background .2s ease, color .2s ease;
 }
 
 .skill_name .submenu a:hover {
     color: #fff;
+    background: rgba(57, 140, 255, .13);
 }
 
+/* Area pohon skill */
 .skill_tree {
-    box-shadow: 0 2px 8px 2px rgb(8, 107, 255);
-    border-radius: 10px;
-    margin: 20px;
-    padding: 20px;
-    width: 75%;
-    max-width: 1050px;
+    min-width: 0;
+    width: 100%;
+    min-height: 470px;
+    margin: 0;
+    padding: 12px;
     position: relative;
+    border: 1px solid var(--bs-border);
+    border-radius: 13px;
+    background: #111a26;
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, .12);
 }
 
+/* Tiap skill tree yang dibuat otomatis oleh JavaScript */
 .canvasContainer {
-    color: white;
-    min-height: 425px;
-    background-color: black;
-    justify-content: center;
-    align-items: center;
-    overflow-x: auto;
     position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    min-height: 440px;
+    padding: 58px 12px 16px;
+    overflow: auto;
+    color: var(--bs-text);
+    border-radius: 9px;
+    background: #0c1420;
+    scrollbar-width: thin;
+    scrollbar-color: #42658b #172333;
+    -webkit-overflow-scrolling: touch;
 }
 
 .canvasContainer h3 {
-    padding-left: 5px;
     position: absolute;
-    top: 20px;
-    left: 20px;
+    top: 16px;
+    left: 17px;
+    z-index: 1;
     margin: 0;
-
+    padding: 0;
+    color: var(--bs-blue-light);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
 }
 
-footer {
-    padding: 20px;
-    color: #fff;
-    background-color: rgb(8, 107, 255);
+/* PENTING:
+   Canvas tidak dipaksa mengecil dengan CSS.
+   Ukuran aslinya dipakai agar koordinat klik skill
+   di JavaScript tetap akurat. Jika lebar melebihi layar,
+   pengguna dapat scroll di dalam canvasContainer. */
+.canvasContainer canvas {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    max-width: none;
+    margin: 0 auto;
+    background: #000;
+    touch-action: pan-x pan-y;
 }
 
-.skill_name,
-.skill_tree {
-    transition: all .3s ease;
-}
+/* ========================= CONTROL BUTTONS ========================= */
 
 .skillControls {
     position: fixed;
-    right: 15px;
-    bottom: 20px;
+    z-index: 1500;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    margin: 0 !important;
+    padding: 10px;
+    border: 1px solid var(--bs-border);
+    border-radius: 14px;
+    background: rgba(17, 26, 38, .94);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    backdrop-filter: blur(12px);
 }
 
 .skillControls button {
-    display: flex;
-    flex-direction: column;
-    background-color: orange;
-    margin-bottom: 15px;
-    padding: 10px 10px;
-    border: black solid 1px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
-    color: white;
-    font-weight: bold;
+    min-width: 104px;
+    min-height: 43px;
+    margin: 0;
+    padding: 10px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    border: 1px solid rgba(98, 197, 255, .28);
+    border-radius: 9px;
+    background: #22364e;
+    box-shadow: none;
+    font-size: .88rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease-in-out;
-    z-index: 999
+    transition: background .2s ease, border-color .2s ease, transform .15s ease;
 }
 
 .skillControls button:hover {
-    background-color: rgb(0, 209, 0);
-    transform: scale(1.05);
+    border-color: rgba(98, 197, 255, .65);
+    background: #2c527b;
+    transform: translateY(-1px);
 }
 
 .skillControls button:active {
-    background-color: green;
-    transform: scale(0.98);
+    transform: scale(.97);
 }
 
-.canvasContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+#btnReset {
+    color: #ffb8b8;
+    border-color: rgba(255, 112, 112, .28);
+    background: #39252c;
 }
 
-@media screen and (max-width: 1100px) {
+#btnReset:hover {
+    background: #57313b;
+}
+
+#btnSavePDF {
+    color: #fff;
+    border-color: rgba(98, 197, 255, .45);
+    background: linear-gradient(135deg, #2878df, #398cff);
+}
+
+#btnSavePDF:hover {
+    background: linear-gradient(135deg, #398cff, #55aaff);
+}
+
+/* ========================= FOOTER ========================= */
+
+footer {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: 28px;
+    padding: 23px 18px;
+    color: var(--bs-muted);
+    border-top: 1px solid var(--bs-border);
+    background: #0c1118;
+    text-align: center;
+    font-size: .84rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ========================= ACCESSIBILITY ========================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--bs-blue-light);
+    outline-offset: 3px;
+}
+
+/* ========================= TABLET ========================= */
+
+@media (max-width: 900px) {
     header.navbar-container {
+        width: calc(100% - 28px);
+        margin-top: 12px;
         flex-direction: column;
-        padding: 1rem 2rem;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 16px;
+        border-radius: 16px;
+    }
+
+    header.navbar-container .logo img {
+        max-width: 165px;
+        height: 52px;
     }
 
     header.navbar-container .nav-list ul {
         flex-wrap: wrap;
-        gap: 1rem;
+        gap: 3px;
+    }
+
+    header.navbar-container .nav-list li a span {
+        padding: 9px 12px;
+        font-size: .9rem;
+    }
+
+    main.sim {
+        width: calc(100% - 28px);
+    }
+
+    .skill_set {
+        grid-template-columns: minmax(185px, 220px) minmax(0, 1fr);
     }
 
     .skill_name {
-        width: 100%;
-        height: auto;
-        max-height: 300px;
+        max-height: 580px;
+    }
+}
+
+/* ========================= MOBILE ========================= */
+
+@media (max-width: 640px) {
+    header.navbar-container {
+        width: calc(100% - 20px);
+        margin: 10px auto 20px;
+        padding: 12px;
+        gap: 8px;
     }
 
-    .skill_tree {
-        flex: 1;
-        overflow-x: 100%;
-        margin: 20px;
-        padding: 10px;
-        min-height: 100px;
+    header.navbar-container .logo img {
+        max-width: 145px;
+        height: 46px;
+    }
+
+    header.navbar-container .nav-list {
+        width: 100%;
+    }
+
+    header.navbar-container .nav-list ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        gap: 5px;
+    }
+
+    header.navbar-container .nav-list li {
+        min-width: 0;
+    }
+
+    header.navbar-container .nav-list li a {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    header.navbar-container .nav-list li a span {
+        padding: 8px 5px;
+        font-size: .82rem;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    header.navbar-container .dropdown .dropdown-content {
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 150px;
+    }
+
+    main.sim {
+        width: calc(100% - 20px);
+        padding-bottom: 100px;
+    }
+
+    .sim h1 {
+        margin-bottom: 16px;
+        font-size: 1.7rem;
+    }
+
+    .des,
+    .stt,
+    .image,
+    .skl {
+        margin: 14px 0;
+        padding: 16px;
+        border-radius: 14px;
     }
 
     .des input[type="text"],
     .des textarea {
-        width: 100%;
+        max-width: 100%;
+        font-size: 16px;
     }
 
     .stat {
-        width: 100%;
-    }
-
-    canvas {
-        margin-left: 50px;
-    }
-}
-
-@media (max-width: 850px) {
-    header.navbar-container {
-        flex-direction: column;
-        gap: 0.5rem;
-        padding: 1rem 1.5rem;
-    }
-
-    header.navbar-container .logo img {
-        width: 210px;
-        /* mengecil sedikit */
-    }
-
-    header.navbar-container .nav-list ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.7rem 1rem;
-        /* kecil tapi tetap rapi */
-    }
-
-    header.navbar-container .nav-list li a span {
-        font-size: 0.95rem;
-        padding: .45rem 1.1rem;
-        /* lebih kecil supaya tidak tumpuk */
-    }
-
-
-    .skill_set {
-        flex-direction: column;
-    }
-
-    .skill_name {
-        width: 100%;
-        max-height: 300px;
-        height: auto;
-    }
-
-    .skill_tree {
-        width: 100%;
-        margin: 10px;
-    }
-
-    .stat {
-        width: 100%;
-        font-size: 15px;
-    }
-
-    .des textarea {
-        width: 100%;
-        height: 100px;
-    }
-
-    canvas {
-        margin-left: 100px;
-    }
-}
-
-@media (max-width: 768px) {
-    header.navbar-container {
-        padding: 1rem;
-    }
-
-    header.navbar-container .logo img {
-        width: 200px;
-    }
-
-    header.navbar-container .nav-list ul {
-        gap: 0.7rem;
-    }
-
-    header.navbar-container .nav-list li a span {
-        padding: .4rem 1rem;
-        font-size: 1rem;
-    }
-
-
-    .des,
-    .stt,
-    .skl {
-        margin: 25px;
-        padding: 15px;
-    }
-
-    .des input[type="text"] {
-        width: 100%;
-    }
-
-    .des textarea {
-        width: 100%;
-        height: 100px;
-    }
-
-    .stat {
-        width: 100%;
-        padding: 15px;
+        padding: 13px 10px;
+        font-size: .88rem;
     }
 
     .stat div {
-        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 12px;
     }
 
-    .stat div input[type="range"] {
-        width: 100%;
+    .name_stat {
+        flex-basis: 48px;
+        width: 48px;
+        font-size: .82rem;
     }
 
-    .skill_controls {
-        right: 10px;
-        bottom: 10px;
+    .stat div input[type="number"] {
+        flex-basis: 54px;
+        width: 54px;
+        min-height: 36px;
+        padding: 4px;
+        font-size: .85rem;
     }
 
-    canvas {
-        margin-left: 200px;
-    }
-}
-
-@media (max-width: 600px) {
-    header.navbar-container {
-        padding: 1rem;
-        border-radius: 60px;
-    }
-
-    header.navbar-container .logo img {
-        width: 170px;
-    }
-
-    header.navbar-container .nav-list ul {
-        gap: 0.5rem;
-    }
-
-    header.navbar-container .nav-list li a span {
-        font-size: 0.9rem;
-        padding: .35rem .9rem;
-    }
-
-    .skill_name ul {
-        font-size: 15px;
-    }
-
-    .skill_tree {
-        padding: 10px;
-    }
-
-    .canvasContainer {
-        min-height: 300px;
-    }
-
-    canvas {
-        margin-left: 400px;
-    }
-
-}
-
-@media (max-width: 480px) {
-    header.navbar-container {
-        padding: 1rem;
-        border-radius: 40px;
-    }
-
-    header.navbar-container .logo img {
-        width: 160px;
-    }
-
-    header.navbar-container .nav-list ul {
-        gap: 0.5rem;
-    }
-
-    header.navbar-container .nav-list li a span {
-        padding: .3rem .8rem;
-        font-size: 0.9rem;
+    .skill_set {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
     }
 
     .skill_name {
-        max-height: 220px;
-        font-size: 15px;
+        width: 100%;
+        max-height: 330px;
+        padding: 12px;
     }
 
     .skill_name h4 {
-        font-size: 18px;
-    }
-
-    .stat {
-        font-size: 14px;
-    }
-
-    input[type="number"] {
-        width: 50px;
-        padding: 3px;
-    }
-
-    .skillControls button {
-        padding: 8px 8px;
-        font-size: 14px;
-    }
-
-    canvas {
-        margin-left: 500px;
-    }
-}
-
-@media (max-width: 360px) {
-    header.navbar-container .logo img {
-        width: 140px;
-    }
-
-    header.navbar-container .nav-list li a span {
-        padding: .25rem .6rem;
-        font-size: 0.8rem;
-    }
-
-    header.navbar-container .dropdown .dropdown-content {
-        min-width: 120px;
-    }
-
-    .skill_name {
-        max-height: 200px;
+        font-size: 1.08rem;
     }
 
     .skill_name a.nested {
-        font-size: 14px;
-        padding: 8px;
+        min-height: 44px;
+        font-size: .88rem;
+    }
+
+    .skill_name .submenu a {
+        min-height: 38px;
+        padding: 9px;
+        font-size: .84rem;
     }
 
     .skill_tree {
+        width: 100%;
+        min-height: 350px;
         padding: 8px;
-        margin: 8px;
     }
 
-    .stat {
-        font-size: 13px;
-        padding: 10px;
+    .canvasContainer {
+        min-height: 330px;
+        padding: 52px 8px 12px;
     }
 
-    .des textarea {
-        height: 80px;
+    .canvasContainer h3 {
+        top: 13px;
+        left: 12px;
+        font-size: 1.05rem;
+    }
+
+    /* Tombol kontrol jadi toolbar bawah agar tidak menutupi
+       area pohon skill pada layar HP. */
+    .skillControls {
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 10px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 7px;
+        padding: 8px;
+        border-radius: 13px;
     }
 
     .skillControls button {
-        padding: 6px 6px;
-        font-size: 12px;
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 43px;
+        padding: 9px 7px;
+        font-size: .82rem;
     }
 
-    canvas {
-        margin-left: 500px;
+    footer {
+        margin-top: 18px;
+        padding: 20px 14px;
+        font-size: .78rem;
     }
 }
 
+/* ========================= SMALL MOBILE ========================= */
+
+@media (max-width: 380px) {
+    header.navbar-container .nav-list li a span {
+        font-size: .75rem;
+    }
+
+    .des,
+    .stt,
+    .image,
+    .skl {
+        padding: 13px;
+    }
+
+    .stat {
+        padding: 11px 8px;
+    }
+
+    .stat div {
+        gap: 6px;
+    }
+
+    .name_stat {
+        flex-basis: 42px;
+        width: 42px;
+        font-size: .76rem;
+    }
+
+    .stat div input[type="number"] {
+        flex-basis: 49px;
+        width: 49px;
+        font-size: .8rem;
+    }
+
+    .skillControls button {
+        font-size: .76rem;
+        padding-inline: 4px;
+    }
+}
+
+/* ========================= PRINT ========================= */
 
 @media print {
+
+    header.navbar-container,
+    .skillControls,
+    footer,
     .hover-line {
         display: none !important;
+    }
+
+    body {
+        min-height: auto;
+        color: #000;
+        background: #fff;
+    }
+}
+
+/* Hormati preferensi pengurangan animasi perangkat */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }

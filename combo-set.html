@@ -1,38 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/CODE/css/combo.css" />
-    <title>Build Skill Toram</title>
+    <title>Combo Set | Lucis Caelum</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 
 <body>
-    <header class="navbar-container">
-        <div class="logo">
-            <img src="/IMG/LOGO/logo2.png" alt="Lucis_Caelum">
-        </div>
-        <nav class="nav-list">
-            <ul>
-                <li><a href="index.html"><span>Beranda</span></a></li>
-                <li class="dropdown">
-                    <a href="menu.html"><span>Menu</span></a>
-                    <ul class="dropdown-content">
-                        <li><a href="build-skill.html">Build Skill</a></li>
-                        <li><a href="combo-set.html">Combo Set</a></li>
-                    </ul>
-                </li>
-
-                <li><a href="kontak.html"><span>Kontak</span></a></li>
-            </ul>
+    <header class="navbar-container home-navbar">
+        <a class="home-logo" href="index.html" aria-label="Lucis Caelum - Beranda">
+            Lucis <strong>Caelum</strong>
+        </a>
+        <nav class="home-nav" aria-label="Navigasi utama">
+            <a href="index.html">Beranda</a>
+            <a href="build-skill.html">Build Skill</a>
+            <a class="active" href="combo-set.html" aria-current="page">Combo Set</a>
+            <a href="kontak.html">Kontak</a>
         </nav>
     </header>
 
-    <main>
+    <main class="combo-main">
         <div class="combos" id="combos-container">
-            <h1>Set Combo</h1>
+            <div class="combo-page-heading">
+                <span>TORAM ONLINE BUILD PLANNER</span>
+                <h1>Set <strong>Combo</strong></h1>
+                <p>Susun urutan skill dan atur atribut combo karaktermu.</p>
+            </div>
 
             <div class="add-combo">
                 <button id="add-combo-btn">+</button>
@@ -137,8 +133,10 @@
 
     <button id="btnSavePDF">💾 Save</button>
 
-    <footer>
-        <p>&copy; 2025 Lucis_Caelum. All rights reserved.</p>
+    <footer class="combo-footer">
+        <a href="index.html" class="footer-brand">Lucis Caelum</a>
+        <p>Build Skill Toram · Fan-made tool untuk komunitas Toram Online.</p>
+        <span>&copy; 2025 Lucis Caelum. All rights reserved.</span>
     </footer>
 </body>
 

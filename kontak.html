@@ -1,65 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/CODE/css/base.css" />
-    <title>Build Skill Toram</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10151d" />
+    <meta name="description"
+        content="Hubungi pengembang Lucis Caelum untuk pertanyaan, masukan, atau dukungan Build Skill Toram." />
+    <title>Kontak | Lucis Caelum</title>
+    <link rel="stylesheet" href="./CODE/css/contact.css" />
 </head>
 
-<body>
-    <header class="navbar-container">
-        <div class="logo">
-            <img src="/IMG/LOGO/logo2.png" alt="Lucis_Caelum">
-        </div>
-        <nav class="nav-list">
-            <ul>
-                <li><a href="index.html"><span>Beranda</span></a></li>
-                <li class="dropdown">
-                    <a href="menu.html"><span>Menu</span></a>
-                    <ul class="dropdown-content">
-                        <li><a href="build-skill.html">Build Skill</a></li>
-                        <li><a href="combo-set.html">Combo Set</a></li>
-                    </ul>
-                </li>
+<body class="contact-page">
+    <header class="contact-navbar">
+        <a class="contact-brand" href="index.html" aria-label="Lucis Caelum - Beranda">
+            Lucis <strong>Caelum</strong>
+        </a>
 
-                <li><a href="kontak.html"><span>Kontak</span></a></li>
-            </ul>
+        <nav class="contact-nav" aria-label="Navigasi utama">
+            <a href="index.html">Beranda</a>
+            <a href="build-skill.html">Build Skill</a>
+            <a href="combo-set.html">Combo Set</a>
+            <a class="active" href="kontak.html" aria-current="page">Kontak</a>
         </nav>
     </header>
 
-    <main>
-        <div class="content" style="width: 100%;">
-            <div class="content-description">
-                <p><b>KONTAK</b><br>Jika terjadi gangguan pada saat mencoba.
-                    <br>Hubungi : <a href="https://www.instagram.com/alfa636_/">alfarisi</a>
+    <main class="contact-main">
+        <section class="contact-hero" aria-labelledby="contact-title">
+            <span class="contact-eyebrow"><span class="contact-status-dot"></span> LUCIS CAELUM SUPPORT</span>
+            <h1 id="contact-title">Ada yang bisa <span>kami bantu?</span></h1>
+            <p class="contact-lead">
+                Menemukan kendala saat membuat build, mengekspor PDF, atau menggunakan fitur website?
+                Kirim pertanyaan, masukan, maupun laporan bug melalui Instagram.
+            </p>
+        </section>
+
+        <section class="contact-options" aria-label="Pilihan kontak dan dukungan">
+            <article class="contact-card support-card">
+                <div class="contact-card-icon" aria-hidden="true">✉</div>
+                <span class="contact-card-label">PERTANYAAN & LAPORAN</span>
+                <h2>Hubungi Pengembang</h2>
+                <p>
+                    Sampaikan pertanyaan, kendala, atau ide pengembangan untuk membantu
+                    membuat Build Skill Toram semakin nyaman digunakan.
                 </p>
-            </div>
-            <div class="content-image">
-                <a href="https://tako.id/Alfarisi636" target="_blank">
-                    <img src="/IMG/QR.png" alt="Donate">
+                <a class="contact-button contact-button-primary" href="https://www.instagram.com/alfa636_/"
+                    target="_blank" rel="noopener noreferrer">
+                    Hubungi via Instagram <span aria-hidden="true">↗</span>
                 </a>
+                <span class="contact-handle">@alfa636_</span>
+            </article>
+
+            <article class="contact-card donation-card">
+                <div class="contact-card-icon" aria-hidden="true">♡</div>
+                <span class="contact-card-label">DUKUNG PENGEMBANGAN</span>
+                <h2>Dukung Lucis Caelum</h2>
+                <p>
+                    Jika website ini bermanfaat, kamu dapat memberikan dukungan secara sukarela
+                    agar pengembangan dan pemeliharaannya terus berjalan.
+                </p>
+                <a class="donation-qr-link" href="https://tako.id/Alfarisi636" target="_blank" rel="noopener noreferrer"
+                    aria-label="Buka halaman dukungan Lucis Caelum">
+                    <img src="/IMG/QR.png" alt="QR dukungan Lucis Caelum" />
+                </a>
+                <a class="contact-button contact-button-secondary" href="https://tako.id/Alfarisi636" target="_blank"
+                    rel="noopener noreferrer">
+                    Buka Halaman Dukungan <span aria-hidden="true">↗</span>
+                </a>
+                <span class="donation-note">Dukungan sepenuhnya sukarela. Terima kasih!</span>
+            </article>
+        </section>
+
+        <section class="contact-faq" aria-labelledby="faq-title">
+            <div class="contact-section-heading">
+                <span class="contact-eyebrow">BANTUAN SINGKAT</span>
+                <h2 id="faq-title">Pertanyaan yang sering muncul</h2>
+                <p>Beberapa hal dasar sebelum kamu menghubungi pengembang.</p>
             </div>
 
-        </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Bagaimana cara mulai membuat build?</summary>
+                    <p>Buka halaman Build Skill untuk menyusun skill dan Skill Points karakter. Jika ingin merancang
+                        rangkaian combo, buka halaman Combo Set.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Bagaimana cara menyimpan build untuk dibagikan?</summary>
+                    <p>Selesaikan pengaturan build, lalu gunakan fitur ekspor PDF yang tersedia pada halaman build.
+                        Setelah tersimpan di perangkat, file PDF dapat kamu bagikan kepada teman.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Bagaimana cara melaporkan bug atau kesalahan?</summary>
+                    <p>Hubungi pengembang melalui Instagram. Sertakan penjelasan singkat tentang kendala dan, jika
+                        memungkinkan, tangkapan layar agar lebih mudah diperiksa.</p>
+                </details>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        <p>&copy; 2025 Lucis_Caelum. All rights reserved.</p>
+    <footer class="contact-footer">
+        <a href="index.html" class="contact-footer-brand">Lucis Caelum</a>
+        <p>Build Skill Toram · Fan-made tool untuk komunitas Toram Online.</p>
+        <span>© 2025 Lucis_Caelum. All rights reserved.</span>
     </footer>
 </body>
-
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const dropdownLink = document.querySelector(".dropdown > a");
-
-        if (dropdownLink) {
-            dropdownLink.addEventListener("click", (event) => {
-                event.preventDefault();
-            });
-        }
-    });
-</script>
 
 </html>

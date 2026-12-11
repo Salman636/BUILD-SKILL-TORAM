@@ -781,3 +781,372 @@ footer {
         display: none !important;
     }
 }
+
+/* =====================================================
+   LUCIS CAELUM - OUTER PAGE THEME
+   Catatan: area .border, .first, .else-slot, .else,
+   .attr, .display-skill dan .attribute sengaja TIDAK
+   diubah agar tampilan slot skill tetap seperti aslinya.
+===================================================== */
+
+:root {
+    --lc-bg: #10151d;
+    --lc-surface: #1b232e;
+    --lc-surface-soft: #222d3b;
+    --lc-blue: #398cff;
+    --lc-blue-light: #62c5ff;
+    --lc-text: #edf3fa;
+    --lc-muted: #aebbc9;
+    --lc-border: rgba(151, 177, 204, .2);
+}
+
+html {
+    min-height: 100%;
+    background: var(--lc-bg);
+}
+
+body {
+    min-height: 100vh;
+    height: auto;
+    color: var(--lc-text);
+    background:
+        radial-gradient(ellipse at 78% 8%, rgba(62,151,255,.11), transparent 34rem),
+        radial-gradient(ellipse at 12% 65%, rgba(112,151,190,.055), transparent 30rem),
+        var(--lc-bg);
+    font-family: 'Quicksand', sans-serif;
+}
+
+/* Navbar disamakan dengan Home dan Kontak */
+header.navbar-container.home-navbar {
+    width: min(1160px, calc(100% - 40px));
+    max-width: 1160px;
+    min-height: 78px;
+    margin: 18px auto 0;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid var(--lc-border);
+    border-radius: 18px;
+    background: rgba(24, 35, 51, .9);
+    box-shadow: 0 12px 35px rgba(0,0,0,.18);
+    backdrop-filter: blur(14px);
+}
+
+.home-logo {
+    flex: 0 0 auto;
+    color: #e5edf7;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: .045em;
+    text-shadow: 0 0 7px rgba(98,197,255,.2);
+}
+
+.home-logo strong {
+    color: var(--lc-blue-light);
+    font-weight: 700;
+    text-shadow: 0 0 7px rgba(98,197,255,.3);
+}
+
+.home-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.home-nav a {
+    min-height: 44px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: var(--lc-muted);
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 700;
+    transition: color .2s ease, background .2s ease;
+}
+
+.home-nav a:hover,
+.home-nav a.active {
+    color: var(--lc-text);
+    background: rgba(57,140,255,.14);
+}
+
+.home-nav a.active {
+    box-shadow: inset 0 0 0 1px rgba(66,165,255,.22);
+}
+
+/* Area konten luar */
+main.combo-main {
+    width: min(1500px, 100%);
+    max-width: 1500px;
+    margin: 24px auto;
+    color: var(--lc-text);
+}
+
+.combos {
+    margin: 25px;
+    padding: 24px;
+    border: 1px solid var(--lc-border);
+    border-radius: 18px;
+    background: rgba(24,35,51,.72);
+    box-shadow: 0 12px 35px rgba(0,0,0,.16);
+}
+
+.combo-page-heading {
+    margin: 0 0 22px;
+    padding: 0 2px 18px;
+    border-bottom: 1px solid var(--lc-border);
+}
+
+.combo-page-heading > span {
+    color: var(--lc-blue-light);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.combo-page-heading h1 {
+    margin: 8px 0 5px;
+    color: var(--lc-text);
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 700;
+}
+
+.combo-page-heading h1 strong {
+    color: var(--lc-blue-light);
+}
+
+.combo-page-heading p {
+    margin: 0;
+    color: var(--lc-muted);
+    font-size: .94rem;
+    line-height: 1.7;
+}
+
+/* Card pembungkus combo; tidak menyentuh ukuran slot/ikon */
+.combo {
+    width: min(995px, 100%);
+    max-width: 100%;
+    border: 1px solid var(--lc-border);
+    border-radius: 15px;
+    background: rgba(17,26,38,.62);
+    box-shadow: 0 8px 24px rgba(0,0,0,.14);
+}
+
+.combo input {
+    max-width: calc(100% - 35px);
+    color: var(--lc-text);
+    background: #111a26;
+    border: 1px solid var(--lc-border);
+    padding: 4px 9px;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.combo input:focus {
+    outline: 1px solid var(--lc-blue-light);
+}
+
+/* Tombol umum */
+.set-combo-btn,
+.add-combo button,
+.remove-combo,
+.popup-btn {
+    background-color: var(--lc-blue);
+    border: 1px solid rgba(98,197,255,.22);
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.set-combo-btn:hover,
+.add-combo button:hover,
+.remove-combo:hover,
+.popup-btn:hover {
+    background-color: #2878df;
+}
+
+/* Popup: ubah warna saja, pertahankan layout dan preview slot */
+.popup {
+    background: rgba(3,8,15,.78);
+    backdrop-filter: blur(6px);
+}
+
+.popup-content {
+    color: var(--lc-text);
+    background: linear-gradient(145deg, #202b39, #151e2a);
+    border: 1px solid var(--lc-border);
+    box-shadow: 0 18px 55px rgba(0,0,0,.42);
+}
+
+.popup-content h2,
+.popup-content h3 {
+    color: var(--lc-text);
+    font-family: 'Oswald', sans-serif;
+}
+
+.popup-content p {
+    color: var(--lc-muted);
+}
+
+#searchInput {
+    color: var(--lc-text);
+    background: #111a26;
+    border: 1px solid var(--lc-border);
+    font-family: 'Quicksand', sans-serif;
+}
+
+#skillList {
+    background: rgba(10,16,24,.55);
+    border: 1px solid var(--lc-border);
+}
+
+#skillList a {
+    color: var(--lc-muted);
+}
+
+#skillList a:hover {
+    color: var(--lc-text);
+    background: rgba(57,140,255,.15);
+    text-decoration: none;
+}
+
+.skill-img {
+    border-color: var(--lc-border);
+    background: rgba(10,16,24,.35);
+}
+
+.canvasContainer {
+    border-color: var(--lc-border);
+    background: rgba(10,16,24,.35);
+}
+
+#attrPopup .popup-content {
+    color: var(--lc-text);
+    background: linear-gradient(145deg, #202b39, #151e2a);
+}
+
+.attr-options img {
+    border: 1px solid var(--lc-border);
+    border-radius: 8px;
+    background: rgba(255,255,255,.04);
+}
+
+#btnSavePDF {
+    background: var(--lc-blue);
+    border: 1px solid rgba(98,197,255,.25);
+    border-radius: 10px;
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+}
+
+.combo-footer {
+    margin-top: auto;
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    border-top: 1px solid var(--lc-border);
+    color: #8795a8;
+    background: #0c1118;
+    text-align: center;
+}
+
+.combo-footer p,
+.combo-footer span {
+    margin: 0;
+    font-size: .82rem;
+}
+
+.footer-brand {
+    color: var(--lc-text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Responsive navbar dan pembungkus saja.
+   Ukuran dan posisi slot skill tetap mengikuti CSS asli. */
+@media (max-width: 850px) {
+    header.navbar-container.home-navbar {
+        width: calc(100% - 30px);
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        padding: 14px;
+    }
+
+    .home-logo {
+        font-size: 1.65rem;
+    }
+
+    .home-nav {
+        width: 100%;
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .home-nav a {
+        padding-inline: 12px;
+        font-size: .88rem;
+    }
+
+    .combos {
+        margin: 18px 15px;
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    header.navbar-container.home-navbar {
+        width: calc(100% - 24px);
+        margin-top: 12px;
+        border-radius: 15px;
+    }
+
+    .home-logo {
+        font-size: 1.55rem;
+    }
+
+    .home-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .home-nav a {
+        min-height: 43px;
+        padding-inline: 7px;
+        font-size: .86rem;
+    }
+
+    main.combo-main {
+        margin-top: 14px;
+    }
+
+    .combos {
+        margin: 12px;
+        padding: 14px;
+        border-radius: 15px;
+    }
+
+    .combo-page-heading {
+        margin-bottom: 15px;
+    }
+}
+
+/* Footer hidden in exported/printed combo if original PDF flow uses it */
+@media print {
+    .home-navbar,
+    .combo-footer {
+        display: none !important;
+    }
+}
