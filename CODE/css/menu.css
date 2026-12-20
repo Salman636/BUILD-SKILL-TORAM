@@ -971,3 +971,32 @@ select:focus-visible {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* =========================
+   MOBILE - ADDITIONAL STAT
+========================= */
+
+@media (max-width: 640px) {
+    .stat select.name_stat {
+        flex: 0 0 76px;
+        width: 76px;
+        min-width: 76px;
+        min-height: 44px;
+        padding: 6px 20px 6px 9px;
+        font-size: 14px;
+        color: #edf3fa;
+        background-color: #26364a;
+        border: 1px solid rgba(98, 197, 255, .45);
+        border-radius: 9px;
+    }
+
+    .stat select.name_stat:focus {
+        outline: 2px solid rgba(98, 197, 255, .35);
+        border-color: #62c5ff;
+    }
+
+    .stat select.name_stat option {
+        color: #edf3fa;
+        background: #202d3d;
+    }
+}
