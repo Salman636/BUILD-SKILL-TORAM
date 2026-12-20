@@ -13,7 +13,7 @@
     --bs-shadow: 0 12px 32px rgba(0, 0, 0, .20);
 }
 
-/* ========================= GLOBAL ========================= */
+/* GLOBAL */
 
 *,
 *::before,
@@ -55,10 +55,15 @@ button {
     touch-action: manipulation;
 }
 
-/* ========================= HEADER ========================= */
+/* HEADER */
 
-.contact-navbar {
+/* =====================================================
+   HEADER - DISESUAIKAN DENGAN HEADER COMBO SET
+===================================================== */
+
+header.contact-navbar {
     width: min(1160px, calc(100% - 40px));
+    max-width: 1160px;
     min-height: 78px;
     margin: 18px auto 0;
     padding: 12px 22px;
@@ -71,8 +76,11 @@ button {
     background: rgba(24, 35, 51, .9);
     box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
     backdrop-filter: blur(14px);
+    position: relative;
+    z-index: 999;
 }
 
+/* Logo */
 .contact-brand {
     flex: 0 0 auto;
     color: #e5edf7;
@@ -90,6 +98,7 @@ button {
     text-shadow: 0 0 7px rgba(98, 197, 255, .3);
 }
 
+/* Navigasi */
 .contact-nav {
     display: flex;
     align-items: center;
@@ -122,7 +131,58 @@ button {
     box-shadow: inset 0 0 0 1px rgba(66, 165, 255, .22);
 }
 
-/* ========================= MAIN ========================= */
+/* Responsive tablet */
+@media (max-width: 850px) {
+    header.contact-navbar {
+        width: calc(100% - 30px);
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        padding: 14px;
+    }
+
+    .contact-brand {
+        font-size: 1.65rem;
+    }
+
+    .contact-nav {
+        width: 100%;
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .contact-nav a {
+        padding-inline: 12px;
+        font-size: .88rem;
+    }
+}
+
+/* Responsive HP */
+@media (max-width: 600px) {
+    header.contact-navbar {
+        width: calc(100% - 24px);
+        margin-top: 12px;
+        border-radius: 15px;
+    }
+
+    .contact-brand {
+        font-size: 1.55rem;
+    }
+
+    .contact-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .contact-nav a {
+        min-height: 43px;
+        padding-inline: 7px;
+        font-size: .86rem;
+    }
+}
+
+/* MAIN */
 
 main.sim {
     flex: 1 0 auto;
@@ -155,7 +215,7 @@ main.sim {
     box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
 }
 
-/* ========================= DESCRIPTION ========================= */
+/* DESCRIPTION */
 
 .des label {
     display: inline-block;
@@ -197,7 +257,7 @@ main.sim {
     box-shadow: 0 0 0 3px rgba(57, 140, 255, .12);
 }
 
-/* ========================= STAT ========================= */
+/* STAT */
 
 .stat {
     width: 100%;
@@ -301,7 +361,7 @@ select:focus-visible {
     outline: 2px solid rgba(57, 140, 255, .15);
 }
 
-/* ========================= IMAGE UPLOAD ========================= */
+/* IMAGE UPLOAD */
 
 .image .container {
     margin-top: 8px;
@@ -353,7 +413,7 @@ select:focus-visible {
     color: #fff !important;
 }
 
-/* ========================= SKILL PANEL ========================= */
+/* SKILL PANEL */
 
 .skl {
     overflow: hidden;
@@ -458,7 +518,7 @@ select:focus-visible {
     background: rgba(57, 140, 255, .13);
 }
 
-/* ========================= SKILL TREE ========================= */
+/* SKILL TREE */
 
 .skill_tree {
     position: relative;
@@ -515,7 +575,7 @@ select:focus-visible {
     touch-action: pan-x pan-y;
 }
 
-/* ========================= SKILL CONTROLS ========================= */
+/* SKILL CONTROLS */
 
 .skillControls {
     position: fixed;
@@ -592,7 +652,7 @@ select:focus-visible {
     background: linear-gradient(135deg, #398cff, #55aaff);
 }
 
-/* ========================= FOOTER ========================= */
+/* FOOTER */
 
 footer {
     flex: 0 0 auto;
@@ -612,7 +672,7 @@ footer {
     text-decoration: none;
 }
 
-/* ========================= ACCESSIBILITY ========================= */
+/* ACCESSIBILITY */
 
 a:focus-visible,
 button:focus-visible,
@@ -623,7 +683,7 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
-/* ========================= TABLET ========================= */
+/* TABLET */
 
 @media (max-width: 900px) {
     header.navbar-container {
@@ -664,7 +724,7 @@ select:focus-visible {
     }
 }
 
-/* ========================= MOBILE ========================= */
+/* MOBILE */
 
 @media (max-width: 640px) {
     .contact-navbar {
@@ -778,15 +838,28 @@ select:focus-visible {
     }
 
     .stat select.name_stat {
-        flex: 0 0 72px;
-        width: 72px;
-        min-width: 72px;
-        max-width: 72px;
-        height: 42px;
-        min-height: 42px;
-        padding-left: 5px;
-        padding-right: 22px;
-        font-size: 12px;
+        flex: 0 0 76px;
+        width: 76px;
+        min-width: 76px;
+        max-width: 76px;
+        height: 44px;
+        min-height: 44px;
+        padding: 6px 20px 6px 9px;
+        font-size: 14px;
+        color: #edf3fa;
+        background-color: #26364a;
+        border: 1px solid rgba(98, 197, 255, .45);
+        border-radius: 9px;
+    }
+
+    .stat select.name_stat:focus {
+        outline: 2px solid rgba(98, 197, 255, .35);
+        border-color: #62c5ff;
+    }
+
+    .stat select.name_stat option {
+        color: #edf3fa;
+        background: #202d3d;
     }
 
     .stat div input[type="number"] {
@@ -892,7 +965,7 @@ select:focus-visible {
     }
 }
 
-/* ========================= SMALL MOBILE ========================= */
+/* SMALL MOBILE */
 
 @media (max-width: 380px) {
     header.navbar-container .nav-list li a span {
@@ -940,7 +1013,7 @@ select:focus-visible {
     }
 }
 
-/* ========================= PRINT ========================= */
+/* PRINT */
 
 @media print {
 
@@ -958,7 +1031,7 @@ select:focus-visible {
     }
 }
 
-/* ========================= REDUCED MOTION ========================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -969,34 +1042,5 @@ select:focus-visible {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-    }
-}
-
-/* =========================
-   MOBILE - ADDITIONAL STAT
-========================= */
-
-@media (max-width: 640px) {
-    .stat select.name_stat {
-        flex: 0 0 76px;
-        width: 76px;
-        min-width: 76px;
-        min-height: 44px;
-        padding: 6px 20px 6px 9px;
-        font-size: 14px;
-        color: #edf3fa;
-        background-color: #26364a;
-        border: 1px solid rgba(98, 197, 255, .45);
-        border-radius: 9px;
-    }
-
-    .stat select.name_stat:focus {
-        outline: 2px solid rgba(98, 197, 255, .35);
-        border-color: #62c5ff;
-    }
-
-    .stat select.name_stat option {
-        color: #edf3fa;
-        background: #202d3d;
     }
 }
