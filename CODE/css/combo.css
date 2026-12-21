@@ -1,190 +1,348 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Quicksand:wght@500;700&display=swap');
 
+/* =====================================================
+   1. GLOBAL
+===================================================== */
+
+:root {
+    --lc-bg: #10151d;
+    --lc-surface: #1b232e;
+    --lc-surface-soft: #222d3b;
+    --lc-blue: #398cff;
+    --lc-blue-light: #62c5ff;
+    --lc-text: #edf3fa;
+    --lc-muted: #aebbc9;
+    --lc-border: rgba(151, 177, 204, .2);
+}
+
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+    background: var(--lc-bg);
+}
+
 body {
-    height: 100vh;
-    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    height: auto;
     margin: 0;
-    background-color: rgb(39, 38, 38);
     display: flex;
     flex-direction: column;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--lc-text);
+    background:
+        radial-gradient(ellipse at 78% 8%, rgba(62, 151, 255, .11), transparent 34rem),
+        radial-gradient(ellipse at 12% 65%, rgba(112, 151, 190, .055), transparent 30rem),
+        var(--lc-bg);
 }
 
-header.navbar-container {
-    margin-top: 10px;
-    max-width: 1200px;
-    width: 100%;
-    margin-inline: auto;
+/* =====================================================
+   2. NAVBAR
+===================================================== */
+
+header.navbar-container.home-navbar {
+    width: min(1160px, calc(100% - 40px));
+    max-width: 1160px;
+    min-height: 78px;
+    margin: 18px auto 0;
+    padding: 12px 22px;
+
     display: flex;
-    justify-content: space-around;
     align-items: center;
-    box-shadow: 0 2px 8px 2px rgb(8, 107, 255);
-    border-radius: 99px;
-    padding: 20px;
-    padding-block: 1rem;
+    justify-content: space-between;
+    gap: 20px;
+
+    position: relative;
     z-index: 999;
-    position: relative;
+
+    border: 1px solid var(--lc-border);
+    border-radius: 18px;
+
+    background: rgba(24, 35, 51, .9);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+    backdrop-filter: blur(14px);
 }
 
-header.navbar-container .logo img {
-    width: 250px;
+.home-logo {
+    flex: 0 0 auto;
+
+    color: #e5edf7;
+    text-decoration: none;
+
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: .045em;
+
+    text-shadow: 0 0 7px rgba(98, 197, 255, .2);
 }
 
-/* Menu utama */
-header.navbar-container .nav-list ul {
-    padding-left: 0;
+.home-logo strong {
+    color: var(--lc-blue-light);
+    font-weight: 700;
+    text-shadow: 0 0 7px rgba(98, 197, 255, .3);
+}
+
+.home-nav {
     display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.home-nav a {
+    min-height: 44px;
+    padding: 0 14px;
+
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 2rem 1rem;
-}
 
-header.navbar-container .nav-list li {
-    list-style-type: none;
-    position: relative;
-}
+    border-radius: 10px;
 
-header.navbar-container .nav-list li a {
+    color: var(--lc-muted);
     text-decoration: none;
+    font-size: .92rem;
+    font-weight: 700;
+
+    transition: color .2s ease, background .2s ease;
 }
 
-header.navbar-container .nav-list li a span {
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: white;
-    padding: .5rem 1.5rem;
-    border-radius: 999px;
-    transition: all .2s ease-in-out;
+.home-nav a:hover,
+.home-nav a.active {
+    color: var(--lc-text);
+    background: rgba(57, 140, 255, .14);
 }
 
-/* Hover effect */
-header.navbar-container .nav-list li a span:hover {
-    background-color: rgb(8, 107, 255);
-    color: white;
+.home-nav a.active {
+    box-shadow: inset 0 0 0 1px rgba(66, 165, 255, .22);
 }
 
-/* Dropdown */
-header.navbar-container .dropdown .dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 160px;
-    margin-top: .5rem;
-    background-color: rgb(39, 38, 38);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    border-radius: 12px;
-    overflow: hidden;
-    z-index: 1000;
-    padding: 0;
-}
+/* =====================================================
+   3. MAIN CONTENT
+===================================================== */
 
-header.navbar-container .dropdown .dropdown-content li {
-    width: 100%;
-}
-
-header.navbar-container .dropdown .dropdown-content li a {
-    display: block;
-    padding: .7rem 1rem;
-    text-decoration: none;
-    color: white;
-    transition: background 0.2s ease-in-out;
-}
-
-header.navbar-container .dropdown .dropdown-content li a:hover {
-    background-color: rgb(8, 107, 255);
-    color: white;
-}
-
-/* Hover untuk buka submenu */
-header.navbar-container .dropdown:hover .dropdown-content {
-    display: block;
-}
-
-main {
+main.combo-main {
+    width: min(1500px, 100%);
     max-width: 1500px;
-    width: 100%;
-    margin: auto;
-    color: white;
+    margin: 24px auto;
+    color: var(--lc-text);
 }
 
 .combos {
-    margin: 25px 25px;
-    padding: 20px;
-    box-shadow: 0 2px 8px 2px rgb(8, 107, 255);
-    border-radius: 15px;
+    margin: 25px;
+    padding: 24px;
+
+    border: 1px solid var(--lc-border);
+    border-radius: 18px;
+
+    background: rgba(24, 35, 51, .72);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .16);
 }
+
+/* Heading */
+
+.combo-page-heading {
+    margin: 0 0 22px;
+    padding: 0 2px 18px;
+    border-bottom: 1px solid var(--lc-border);
+}
+
+.combo-page-heading>span {
+    color: var(--lc-blue-light);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.combo-page-heading h1 {
+    margin: 8px 0 5px;
+
+    color: var(--lc-text);
+
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 700;
+}
+
+.combo-page-heading h1 strong {
+    color: var(--lc-blue-light);
+}
+
+.combo-page-heading p {
+    margin: 0;
+    color: var(--lc-muted);
+    font-size: .94rem;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   4. COMBO CARD
+===================================================== */
 
 .combo {
     position: relative;
+
+    width: min(995px, 100%);
+    max-width: 100%;
+
     margin: 25px auto;
     padding: 10px;
-    width: 995px;
-    box-shadow: 0 2px 8px 2px rgb(8, 107, 255);
+
+    border: 1px solid var(--lc-border);
     border-radius: 15px;
+
+    background: rgba(17, 26, 38, .62);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
 }
 
 .combo input {
-    margin-left: 20px;
-    border-radius: 8px;
     width: 310px;
+    max-width: calc(100% - 35px);
     height: 25px;
+    margin-left: 20px;
+    padding: 4px 9px;
+
+    border: 1px solid var(--lc-border);
+    border-radius: 8px;
+
+    color: var(--lc-text);
+    background: #111a26;
+
+    font-family: 'Quicksand', sans-serif;
 }
+
+.combo input:focus {
+    outline: 1px solid var(--lc-blue-light);
+}
+
+/* Set Combo Button */
 
 .set-combo-btn {
     margin-left: 15px;
-    background-color: rgb(8, 107, 255);
     padding: 10px 55px;
-    border-radius: 9px;
-    border: black solid 1px;
+
+    border: 1px solid rgba(98, 197, 255, .22);
     border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+
     color: white;
+    background: var(--lc-blue);
+
     font-weight: bold;
+    font-family: 'Quicksand', sans-serif;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .25);
+
     cursor: pointer;
+
+    transition: all .2s ease-in-out;
 }
 
 .set-combo-btn:hover {
-    background-color: #0056b3;
+    background: #2878df;
     transform: scale(1.05);
 }
 
 .set-combo-btn:active {
-    background-color: rgb(32, 49, 61);
-    transform: scale(0.98);
+    background: rgb(32, 49, 61);
+    transform: scale(.98);
 }
+
+/* Remove Combo */
+
+.remove-combo {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    padding: 8px 15px;
+
+    border: 1px solid rgba(98, 197, 255, .22);
+    border-radius: 10px;
+
+    color: white;
+    background: var(--lc-blue);
+
+    font-size: 15px;
+    text-align: center;
+
+    cursor: pointer;
+}
+
+.remove-combo:hover {
+    background: #2878df;
+}
+
+/* Add Combo */
+
+.add-combo {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.add-combo button {
+    padding: 8px 15px;
+
+    border: none;
+    border-radius: 50%;
+
+    color: white;
+    background: var(--lc-blue);
+
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.add-combo button:hover {
+    background: #0056b3;
+}
+
+/* =====================================================
+   5. COMBO SKILL SLOTS
+   Ukuran dan posisi dipertahankan dari CSS asli.
+===================================================== */
 
 .border {
     width: 950px;
     height: 100px;
+
     margin: 15px auto;
     padding: 20px;
-    border: solid 2px black;
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
-    border-radius: 15px;
+
     display: flex;
     justify-content: flex-start;
     align-items: center;
+
+    border: 2px solid black;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .15);
 }
 
 .first {
-    height: 90px;
     width: 90px;
+    height: 90px;
 }
 
 .else-slot {
-    margin-right: -20px;
+    position: relative;
+
     flex: 0 0 auto;
+
     width: 90px;
     height: 90px;
+
+    margin-right: -20px;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
+
     border-radius: 8px;
 }
 
@@ -192,67 +350,168 @@ main {
     position: absolute;
     top: 30px;
     left: 20px;
-    height: 50px;
+
     width: 50px;
+    height: 50px;
 }
 
 .attr {
     position: absolute;
     top: 18px;
     left: 0;
+
     width: 30px;
     height: 30px;
+}
+
+.display-skill {
+    position: relative;
+
+    flex: 0 0 auto;
+
+    width: 90px;
+    height: 90px;
+
+    margin-right: -20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 8px;
 }
 
 .display-skill .attribute {
     position: absolute;
     top: 0;
     left: 0;
+
+    z-index: 10;
+
     width: 30px;
     height: 30px;
-    background-size: cover;
-    cursor: pointer;
+
     display: none;
+
+    background-size: cover;
     border-radius: 50%;
-    z-index: 10;
+
+    cursor: pointer;
 }
+
+.attribute {
+    position: absolute;
+    top: -3px;
+    left: -5px;
+
+    width: 30px;
+    height: 30px;
+
+    display: none;
+
+    background-size: cover;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+/* =====================================================
+   6. MAIN POPUP
+===================================================== */
 
 .popup {
     display: none;
+
     position: fixed;
+    inset: 0;
+
     z-index: 1000;
-    left: 0;
-    top: 0;
+
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+
+    padding: 20px 12px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: rgba(3, 8, 15, .78);
+    backdrop-filter: blur(6px);
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 .popup-content {
-    background: #fff;
-    margin: 2px auto;
-    padding: 20px;
+    position: relative;
+
     width: 1000px;
+
+    margin: 0 auto;
+    padding: 20px;
+
+    color: var(--lc-text);
+
+    background: linear-gradient(145deg, #202b39, #151e2a);
+
+    border: 1px solid var(--lc-border);
     border-radius: 12px;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .42);
+
     text-align: center;
+
+    overflow: visible;
+    overscroll-behavior: contain;
 }
 
+.popup-content h2,
+.popup-content h3 {
+    color: var(--lc-text);
+    font-family: 'Oswald', sans-serif;
+}
+
+.popup-content p {
+    color: var(--lc-muted);
+}
+
+/* Close Button */
+
+.close {
+    float: right;
+
+    color: var(--lc-text);
+
+    font-size: 24px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* =====================================================
+   7. SKILL SEARCH
+===================================================== */
+
 .popup-skill {
+    width: 100%;
+
     display: flex;
     flex-direction: row;
     gap: 20px;
-    width: 100%;
+
     overflow-x: auto;
     overflow-y: hidden;
+
     white-space: nowrap;
     padding-bottom: 10px;
 }
 
 .popup-skill .display-skill {
     display: inline-block;
+
     width: 90px;
     height: 90px;
+
     margin-right: 12px;
 }
 
@@ -261,130 +520,115 @@ main {
     flex: 1;
 }
 
-.close {
-    float: right;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.add-combo {
-    margin: 20px 0 20px 0;
-    text-align: center;
-}
-
-.add-combo button {
-    padding: 8px 15px;
-    border: none;
-    border-radius: 50%;
-    font-size: 25px;
-    cursor: pointer;
-    background: rgb(8, 107, 255);
-    color: white;
-}
-
-.add-combo button:hover {
-    background: #0056b3;
-}
-
-.remove-combo {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    text-align: center;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    cursor: pointer;
-    background: rgb(8, 107, 255);
-    color: white;
-}
-
-.remove-combo button:hover {
-    background: #0056b3;
-}
-
 #searchInput {
     width: 400px;
     height: 35px;
+
+    border: 1px solid var(--lc-border);
     border-radius: 10px;
-    border: 3px solid black;
+
+    color: var(--lc-text);
+    background: #111a26;
+
+    font-family: 'Quicksand', sans-serif;
 }
 
 #skillList {
     height: 225px;
-    overflow-y: auto;
+
     padding: 5px;
-    border: 3px solid black;
+
+    overflow-y: auto;
+
+    border: 1px solid var(--lc-border);
     border-radius: 8px;
+
+    background: rgba(10, 16, 24, .55);
 }
 
 #skillList li {
-    list-style: none;
     margin: 5px 0;
+    list-style: none;
 }
 
 #skillList a {
+    color: var(--lc-muted);
     text-decoration: none;
-    color: blue;
     cursor: pointer;
 }
 
 #skillList a:hover {
-    text-decoration: underline;
+    color: var(--lc-text);
+    background: rgba(57, 140, 255, .15);
+    text-decoration: none;
 }
 
-#skillList::-webkit-scrollbar {
+/* Skill List Scrollbar */
+
+#skillList::-webkit-scrollbar,
+.canvasContainer::-webkit-scrollbar {
     width: 8px;
 }
 
-#skillList::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
+#skillList::-webkit-scrollbar-track,
+.canvasContainer::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, .2);
     border-radius: 10px;
 }
 
-#skillList::-webkit-scrollbar-thumb {
+#skillList::-webkit-scrollbar-thumb,
+.canvasContainer::-webkit-scrollbar-thumb {
     background: #555;
     border-radius: 10px;
 }
 
-#skillList::-webkit-scrollbar-thumb:hover {
+#skillList::-webkit-scrollbar-thumb:hover,
+.canvasContainer::-webkit-scrollbar-thumb:hover {
     background: #888;
 }
 
+/* Skill Image */
+
 .skill-img {
-    border: 1px solid black;
-    margin-bottom: 16px;
-    border-radius: 10px;
     min-height: 150px;
     height: auto;
+
+    margin-bottom: 16px;
+
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+
+    background: rgba(10, 16, 24, .35);
 }
+
+/* Canvas */
 
 .canvasContainer {
     width: 100%;
     height: 275px;
-    border: 2px solid #333;
-    border-radius: 10px;
+
+    display: none;
+
     padding: 10px;
-    display: none;
+
     overflow-x: hidden;
-    display: none;
+
+    border: 2px solid var(--lc-border);
+    border-radius: 10px;
+
+    background: rgba(10, 16, 24, .35);
 }
 
 .canvasContainer.active {
     display: block;
 }
 
-/* Saat aktif ditampilkan */
-.canvasContainer.active {
-    display: block;
-}
+/* Skill Item */
 
-/* Gaya list skill (gambar + teks di samping) */
 .skillItem {
     display: flex;
     align-items: center;
+
     margin-bottom: 10px;
 }
 
@@ -394,82 +638,71 @@ main {
     margin-right: 10px;
 }
 
-/* Scrollbar custom (khusus browser berbasis WebKit/Chromium) */
-.canvasContainer::-webkit-scrollbar {
-    width: 8px;
-}
-
-.canvasContainer::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-}
-
-.canvasContainer::-webkit-scrollbar-thumb {
-    background: #555;
-    border-radius: 4px;
-}
-
-.canvasContainer::-webkit-scrollbar-thumb:hover {
-    background: #888;
-}
+/* =====================================================
+   8. COMBO PREVIEW
+===================================================== */
 
 .popup-content .combo-display {
-    margin: auto;
-    padding: 10px;
-    gap: 10px;
-    border: 3px solid black;
-    border-radius: 10px;
     width: 100% !important;
     max-width: 100% !important;
-    overflow-x: auto !important;
-    white-space: nowrap !important;
+
+    margin: auto;
+    padding: 10px;
+
     display: flex !important;
     justify-content: center !important;
     align-items: center;
-    padding: 10px;
+
+    gap: 10px;
+
+    overflow-x: auto !important;
+
+    white-space: nowrap !important;
+
+    border: 3px solid black;
+    border-radius: 10px;
 }
 
-.display-skill {
-    margin-right: -20px;
-    flex: 0 0 auto;
-    width: 90px;
-    height: 90px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    border-radius: 8px;
-}
-
-.attribute {
-    position: absolute;
-    top: -3px;
-    left: -5px;
-    width: 30px;
-    height: 30px;
-    background-size: cover;
-    cursor: pointer;
-    display: none;
-    border-radius: 50%;
-}
+/* =====================================================
+   9. ATTRIBUTE POPUP
+===================================================== */
 
 #attrPopup {
     display: none;
+
     position: fixed;
+    inset: 0;
+
     z-index: 9999;
-    left: 0;
-    top: 0;
+
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+
+    padding: 20px 12px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: rgba(3, 8, 15, .78);
+    backdrop-filter: blur(6px);
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 #attrPopup .popup-content {
-    background: white;
-    border-radius: 10px;
-    padding: 20px;
     width: 300px;
-    margin: 10% auto;
+
+    margin: 10vh auto 20px;
+    padding: 20px;
+
+    color: var(--lc-text);
+
+    background: linear-gradient(145deg, #202b39, #151e2a);
+
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+
     text-align: center;
 }
 
@@ -477,6 +710,7 @@ main {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+
     gap: 10px;
     margin-top: 10px;
 }
@@ -484,8 +718,15 @@ main {
 .attr-options img {
     width: 50px;
     height: 50px;
+
+    border: 1px solid var(--lc-border);
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, .04);
+
     cursor: pointer;
-    transition: transform 0.2s;
+
+    transition: transform .2s;
 }
 
 .attr-options img:hover {
@@ -494,58 +735,140 @@ main {
 
 .closeAttr {
     float: right;
+
+    color: var(--lc-text);
+
     font-size: 24px;
     font-weight: bold;
+
     cursor: pointer;
 }
+
+/* =====================================================
+   10. POPUP BUTTONS
+===================================================== */
 
 .popup-btn {
     margin: 15px 8px;
     padding: 10px 20px;
-    border: none;
+
+    border: 1px solid rgba(98, 197, 255, .22);
     border-radius: 8px;
+
+    color: white;
+    background: var(--lc-blue);
+
     font-size: 18px;
     font-weight: bold;
+
+    font-family: 'Quicksand', sans-serif;
+
     cursor: pointer;
-    background-color: rgb(8, 107, 255);
-    color: white;
-    transition: all 0.2s ease-in-out;
+
+    transition: all .2s ease-in-out;
 }
 
 .popup-btn:hover {
-    background-color: #0056b3;
+    background: #2878df;
     transform: scale(1.05);
 }
 
 .popup-btn:active {
-    background-color: rgb(32, 49, 61);
-    transform: scale(0.95);
+    background: rgb(32, 49, 61);
+    transform: scale(.95);
 }
 
-footer {
-    padding: 20px;
-    color: #fff;
-    background-color: rgb(8, 107, 255);
-}
+/* =====================================================
+   11. PDF SAVE BUTTON
+===================================================== */
 
 #btnSavePDF {
     position: fixed;
     right: 15px;
     bottom: 20px;
+
+    z-index: 999;
+
     display: flex;
     flex-direction: column;
-    background-color: orange;
+
     margin-bottom: 15px;
-    padding: 10px 10px;
-    border: black solid 1px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    padding: 10px;
+
+    border: 1px solid rgba(98, 197, 255, .25);
+    border-radius: 10px;
+
     color: white;
-    font-weight: bold;
+    background: var(--lc-blue);
+
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .25);
+
     cursor: pointer;
-    transition: all 0.2s ease-in-out;
-    z-index: 999;
+
+    transition: all .2s ease-in-out;
 }
+
+/* =====================================================
+   12. FOOTER
+===================================================== */
+
+.combo-footer {
+    margin-top: auto;
+    padding: 26px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    border-top: 1px solid var(--lc-border);
+
+    color: #8795a8;
+    background: #0c1118;
+
+    text-align: center;
+}
+
+.combo-footer p,
+.combo-footer span {
+    margin: 0;
+    font-size: .82rem;
+}
+
+.footer-brand {
+    color: var(--lc-text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* =====================================================
+   13. POPUP BACKGROUND FREEZE
+===================================================== */
+
+/* Kunci halaman belakang saat popup terbuka */
+html.popup-open,
+body.popup-open {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+
+/* Mencegah interaksi scroll background pada mobile */
+body.popup-open {
+    touch-action: none;
+}
+
+/* Popup tetap dapat menerima interaksi */
+body.popup-open .popup,
+body.popup-open #attrPopup {
+    touch-action: pan-y;
+}
+
+/* =====================================================
+   14. RESPONSIVE - TABLET
+===================================================== */
 
 @media (max-width: 1100px) {
     header.navbar-container {
@@ -572,66 +895,39 @@ footer {
     }
 }
 
-@media (max-width: 768px) {
-    header.navbar-container {
-        padding: 1rem;
-    }
-
-    header.navbar-container .logo img {
-        width: 200px;
-    }
-
-    header.navbar-container .nav-list ul {
-        gap: 0.7rem;
-    }
-
-    header.navbar-container .nav-list li a span {
-        padding: .4rem 1rem;
-        font-size: 1rem;
-    }
-
-    .combo input {
-        width: 250px;
-    }
-
-    .set-combo-btn {
-        padding: 10px 30px;
-    }
-
-    .border {
-        height: auto;
-        padding: 15px;
-        flex-wrap: wrap;
-        overflow-x: auto;
-    }
-
-    .popup-content .combo-display {
-        padding: 5px;
-    }
-
-    .popup-content .combo-display:has(.display-skill:nth-child(n+8)) {
-        justify-content: flex-start !important;
-    }
-
-}
+/* =====================================================
+   15. RESPONSIVE - 850PX
+===================================================== */
 
 @media (max-width: 850px) {
-    header.navbar-container {
+    header.navbar-container.home-navbar {
+        width: calc(100% - 30px);
+
         flex-direction: column;
-        gap: 0.5rem;
-        padding: 1rem 1.5rem;
+        align-items: center;
+        gap: 9px;
+
+        padding: 14px;
     }
 
-    header.navbar-container .logo img {
-        width: 210px;
-        /* mengecil sedikit */
+    .home-logo {
+        font-size: 1.65rem;
     }
 
-    header.navbar-container .nav-list ul {
-        flex-wrap: wrap;
+    .home-nav {
+        width: 100%;
         justify-content: center;
-        gap: 0.7rem 1rem;
-        /* kecil tapi tetap rapi */
+        gap: 3px;
+    }
+
+    .home-nav a {
+        padding-inline: 12px;
+        font-size: .88rem;
+    }
+
+    .combos {
+        margin: 18px 15px;
+        padding: 18px;
     }
 
     .combo {
@@ -665,445 +961,55 @@ footer {
     }
 }
 
-@media (max-width: 600px) {
+/* =====================================================
+   16. RESPONSIVE - 768PX
+===================================================== */
+
+@media (max-width: 768px) {
     header.navbar-container {
         padding: 1rem;
-        border-radius: 60px;
     }
 
     header.navbar-container .logo img {
-        width: 170px;
+        width: 200px;
     }
 
     header.navbar-container .nav-list ul {
-        gap: 0.5rem;
+        gap: .7rem;
     }
 
     header.navbar-container .nav-list li a span {
-        font-size: 0.9rem;
-        padding: .35rem .9rem;
-    }
-
-    .combo {
-        width: 95%;
+        padding: .4rem 1rem;
+        font-size: 1rem;
     }
 
     .combo input {
-        width: 15px;
-        height: 28px;
+        width: 250px;
     }
 
     .set-combo-btn {
-        padding: 8px 20px;
-        font-size: 14px;
+        padding: 10px 30px;
     }
 
     .border {
-        padding: 10px;
-        gap: 8px;
+        height: auto;
+        padding: 15px;
+        flex-wrap: wrap;
         overflow-x: auto;
     }
 
-}
-
-@media (max-width: 480px) {
-    header.navbar-container {
-        padding: 1rem;
-        border-radius: 40px;
+    .popup-content .combo-display {
+        padding: 5px;
     }
 
-    header.navbar-container .logo img {
-        width: 160px;
-    }
-
-    header.navbar-container .nav-list ul {
-        gap: 0.5rem;
-    }
-
-    header.navbar-container .nav-list li a span {
-        padding: .3rem .8rem;
-        font-size: 0.9rem;
-    }
-
-    .combo input {
-        width: 175px;
-    }
-
-    .set-combo-btn {
-        padding: 8px 15px;
-        font-size: 13px;
-    }
-
-    .popup-content {
-        width: 95%;
-        padding: 10px;
-    }
-
-    .popup-skill {
-        gap: 10px;
-    }
-
-    .skill-img {
-        min-height: 120px;
-    }
-}
-
-@media (max-width: 360px) {
-    header.navbar-container .logo img {
-        width: 140px;
-    }
-
-    header.navbar-container .nav-list li a span {
-        padding: .25rem .6rem;
-        font-size: 0.8rem;
-    }
-
-    header.navbar-container .dropdown .dropdown-content {
-        min-width: 120px;
-    }
-
-    .combo input {
-        width: 175px;
-    }
-
-    .set-combo-btn {
-        padding: 6px 10px;
-    }
-
-    #btnSavePDF {
-        right: 5px;
-        bottom: 10px;
-    }
-}
-
-@media print {
-    .hover-line {
-        display: none !important;
+    .popup-content .combo-display:has(.display-skill:nth-child(n+8)) {
+        justify-content: flex-start !important;
     }
 }
 
 /* =====================================================
-   LUCIS CAELUM - OUTER PAGE THEME
-   Catatan: area .border, .first, .else-slot, .else,
-   .attr, .display-skill dan .attribute sengaja TIDAK
-   diubah agar tampilan slot skill tetap seperti aslinya.
+   17. RESPONSIVE - 600PX
 ===================================================== */
-
-:root {
-    --lc-bg: #10151d;
-    --lc-surface: #1b232e;
-    --lc-surface-soft: #222d3b;
-    --lc-blue: #398cff;
-    --lc-blue-light: #62c5ff;
-    --lc-text: #edf3fa;
-    --lc-muted: #aebbc9;
-    --lc-border: rgba(151, 177, 204, .2);
-}
-
-html {
-    min-height: 100%;
-    background: var(--lc-bg);
-}
-
-body {
-    min-height: 100vh;
-    height: auto;
-    color: var(--lc-text);
-    background:
-        radial-gradient(ellipse at 78% 8%, rgba(62,151,255,.11), transparent 34rem),
-        radial-gradient(ellipse at 12% 65%, rgba(112,151,190,.055), transparent 30rem),
-        var(--lc-bg);
-    font-family: 'Quicksand', sans-serif;
-}
-
-/* Navbar disamakan dengan Home dan Kontak */
-header.navbar-container.home-navbar {
-    width: min(1160px, calc(100% - 40px));
-    max-width: 1160px;
-    min-height: 78px;
-    margin: 18px auto 0;
-    padding: 12px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    border: 1px solid var(--lc-border);
-    border-radius: 18px;
-    background: rgba(24, 35, 51, .9);
-    box-shadow: 0 12px 35px rgba(0,0,0,.18);
-    backdrop-filter: blur(14px);
-}
-
-.home-logo {
-    flex: 0 0 auto;
-    color: #e5edf7;
-    text-decoration: none;
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
-    font-weight: 600;
-    letter-spacing: .045em;
-    text-shadow: 0 0 7px rgba(98,197,255,.2);
-}
-
-.home-logo strong {
-    color: var(--lc-blue-light);
-    font-weight: 700;
-    text-shadow: 0 0 7px rgba(98,197,255,.3);
-}
-
-.home-nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.home-nav a {
-    min-height: 44px;
-    padding: 0 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    color: var(--lc-muted);
-    text-decoration: none;
-    font-size: .92rem;
-    font-weight: 700;
-    transition: color .2s ease, background .2s ease;
-}
-
-.home-nav a:hover,
-.home-nav a.active {
-    color: var(--lc-text);
-    background: rgba(57,140,255,.14);
-}
-
-.home-nav a.active {
-    box-shadow: inset 0 0 0 1px rgba(66,165,255,.22);
-}
-
-/* Area konten luar */
-main.combo-main {
-    width: min(1500px, 100%);
-    max-width: 1500px;
-    margin: 24px auto;
-    color: var(--lc-text);
-}
-
-.combos {
-    margin: 25px;
-    padding: 24px;
-    border: 1px solid var(--lc-border);
-    border-radius: 18px;
-    background: rgba(24,35,51,.72);
-    box-shadow: 0 12px 35px rgba(0,0,0,.16);
-}
-
-.combo-page-heading {
-    margin: 0 0 22px;
-    padding: 0 2px 18px;
-    border-bottom: 1px solid var(--lc-border);
-}
-
-.combo-page-heading > span {
-    color: var(--lc-blue-light);
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-}
-
-.combo-page-heading h1 {
-    margin: 8px 0 5px;
-    color: var(--lc-text);
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(2rem, 4vw, 2.7rem);
-    font-weight: 700;
-}
-
-.combo-page-heading h1 strong {
-    color: var(--lc-blue-light);
-}
-
-.combo-page-heading p {
-    margin: 0;
-    color: var(--lc-muted);
-    font-size: .94rem;
-    line-height: 1.7;
-}
-
-/* Card pembungkus combo; tidak menyentuh ukuran slot/ikon */
-.combo {
-    width: min(995px, 100%);
-    max-width: 100%;
-    border: 1px solid var(--lc-border);
-    border-radius: 15px;
-    background: rgba(17,26,38,.62);
-    box-shadow: 0 8px 24px rgba(0,0,0,.14);
-}
-
-.combo input {
-    max-width: calc(100% - 35px);
-    color: var(--lc-text);
-    background: #111a26;
-    border: 1px solid var(--lc-border);
-    padding: 4px 9px;
-    font-family: 'Quicksand', sans-serif;
-}
-
-.combo input:focus {
-    outline: 1px solid var(--lc-blue-light);
-}
-
-/* Tombol umum */
-.set-combo-btn,
-.add-combo button,
-.remove-combo,
-.popup-btn {
-    background-color: var(--lc-blue);
-    border: 1px solid rgba(98,197,255,.22);
-    color: #fff;
-    font-family: 'Quicksand', sans-serif;
-}
-
-.set-combo-btn:hover,
-.add-combo button:hover,
-.remove-combo:hover,
-.popup-btn:hover {
-    background-color: #2878df;
-}
-
-/* Popup: ubah warna saja, pertahankan layout dan preview slot */
-.popup {
-    background: rgba(3,8,15,.78);
-    backdrop-filter: blur(6px);
-}
-
-.popup-content {
-    color: var(--lc-text);
-    background: linear-gradient(145deg, #202b39, #151e2a);
-    border: 1px solid var(--lc-border);
-    box-shadow: 0 18px 55px rgba(0,0,0,.42);
-}
-
-.popup-content h2,
-.popup-content h3 {
-    color: var(--lc-text);
-    font-family: 'Oswald', sans-serif;
-}
-
-.popup-content p {
-    color: var(--lc-muted);
-}
-
-#searchInput {
-    color: var(--lc-text);
-    background: #111a26;
-    border: 1px solid var(--lc-border);
-    font-family: 'Quicksand', sans-serif;
-}
-
-#skillList {
-    background: rgba(10,16,24,.55);
-    border: 1px solid var(--lc-border);
-}
-
-#skillList a {
-    color: var(--lc-muted);
-}
-
-#skillList a:hover {
-    color: var(--lc-text);
-    background: rgba(57,140,255,.15);
-    text-decoration: none;
-}
-
-.skill-img {
-    border-color: var(--lc-border);
-    background: rgba(10,16,24,.35);
-}
-
-.canvasContainer {
-    border-color: var(--lc-border);
-    background: rgba(10,16,24,.35);
-}
-
-#attrPopup .popup-content {
-    color: var(--lc-text);
-    background: linear-gradient(145deg, #202b39, #151e2a);
-}
-
-.attr-options img {
-    border: 1px solid var(--lc-border);
-    border-radius: 8px;
-    background: rgba(255,255,255,.04);
-}
-
-#btnSavePDF {
-    background: var(--lc-blue);
-    border: 1px solid rgba(98,197,255,.25);
-    border-radius: 10px;
-    color: white;
-    font-family: 'Quicksand', sans-serif;
-    font-weight: 700;
-}
-
-.combo-footer {
-    margin-top: auto;
-    padding: 26px 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-    border-top: 1px solid var(--lc-border);
-    color: #8795a8;
-    background: #0c1118;
-    text-align: center;
-}
-
-.combo-footer p,
-.combo-footer span {
-    margin: 0;
-    font-size: .82rem;
-}
-
-.footer-brand {
-    color: var(--lc-text);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-/* Responsive navbar dan pembungkus saja.
-   Ukuran dan posisi slot skill tetap mengikuti CSS asli. */
-@media (max-width: 850px) {
-    header.navbar-container.home-navbar {
-        width: calc(100% - 30px);
-        flex-direction: column;
-        align-items: center;
-        gap: 9px;
-        padding: 14px;
-    }
-
-    .home-logo {
-        font-size: 1.65rem;
-    }
-
-    .home-nav {
-        width: 100%;
-        justify-content: center;
-        gap: 3px;
-    }
-
-    .home-nav a {
-        padding-inline: 12px;
-        font-size: .88rem;
-    }
-
-    .combos {
-        margin: 18px 15px;
-        padding: 18px;
-    }
-}
 
 @media (max-width: 600px) {
     header.navbar-container.home-navbar {
@@ -1141,10 +1047,128 @@ main.combo-main {
     .combo-page-heading {
         margin-bottom: 15px;
     }
+
+    .combo {
+        width: 95%;
+    }
+
+    .combo input {
+        width: 15px;
+        height: 28px;
+    }
+
+    .set-combo-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+
+    .border {
+        padding: 10px;
+        gap: 8px;
+        overflow-x: auto;
+    }
+
+    .popup,
+    #attrPopup {
+        padding: 12px 8px;
+    }
+
+    #popup .popup-content {
+        width: 100%;
+        padding: 15px;
+    }
+
+    #attrPopup .popup-content {
+        width: min(300px, 100%);
+        margin: 8vh auto 15px;
+    }
 }
 
-/* Footer hidden in exported/printed combo if original PDF flow uses it */
+/* =====================================================
+   18. RESPONSIVE - 480PX
+===================================================== */
+
+@media (max-width: 480px) {
+    header.navbar-container {
+        padding: 1rem;
+        border-radius: 40px;
+    }
+
+    header.navbar-container .logo img {
+        width: 160px;
+    }
+
+    header.navbar-container .nav-list ul {
+        gap: .5rem;
+    }
+
+    header.navbar-container .nav-list li a span {
+        padding: .3rem .8rem;
+        font-size: .9rem;
+    }
+
+    .combo input {
+        width: 175px;
+    }
+
+    .set-combo-btn {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .popup-content {
+        width: 95%;
+        padding: 10px;
+    }
+
+    .popup-skill {
+        gap: 10px;
+    }
+
+    .skill-img {
+        min-height: 120px;
+    }
+}
+
+/* =====================================================
+   19. RESPONSIVE - 360PX
+===================================================== */
+
+@media (max-width: 360px) {
+    header.navbar-container .logo img {
+        width: 140px;
+    }
+
+    header.navbar-container .nav-list li a span {
+        padding: .25rem .6rem;
+        font-size: .8rem;
+    }
+
+    header.navbar-container .dropdown .dropdown-content {
+        min-width: 120px;
+    }
+
+    .combo input {
+        width: 175px;
+    }
+
+    .set-combo-btn {
+        padding: 6px 10px;
+    }
+
+    #btnSavePDF {
+        right: 5px;
+        bottom: 10px;
+    }
+}
+
+/* =====================================================
+   20. PRINT
+===================================================== */
+
 @media print {
+
+    .hover-line,
     .home-navbar,
     .combo-footer {
         display: none !important;
