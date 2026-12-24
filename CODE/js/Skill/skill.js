@@ -73,6 +73,30 @@ document.addEventListener("DOMContentLoaded", function () {
   let isLevelUpMode = true;
   const globalSkillLevels = {};
   const globalSkillStates = {};
+  const COMBO_BUILD_STORAGE_KEY = "toramBuildSkillSelection";
+
+  // Simpan skill yang level-nya di atas 0 agar dapat digunakan di halaman Combo Set.
+  function saveBuildSkillSelection() {
+    try {
+      const selectedSkills = {};
+      Object.entries(globalSkillLevels).forEach(([treeId, levels]) => {
+        const treeImages = skillImages[treeId] || [];
+        levels.forEach((level, index) => {
+          if (level > 0 && treeImages[index]?.src) {
+            const skillSrc = new URL(treeImages[index].src, window.location.origin).pathname;
+            selectedSkills[skillSrc] = Math.max(Number(selectedSkills[skillSrc] || 0), level);
+          }
+        });
+      });
+
+      localStorage.setItem(COMBO_BUILD_STORAGE_KEY, JSON.stringify({
+        updatedAt: Date.now(),
+        skills: selectedSkills
+      }));
+    } catch (error) {
+      console.warn("Gagal menyimpan pilihan skill untuk Combo Set:", error);
+    }
+  }
 
   document.getElementById("btnToggle").onclick = () => {
     isLevelUpMode = !isLevelUpMode;
@@ -299,6 +323,7 @@ document.addEventListener("DOMContentLoaded", function () {
           drawAllSkills();
           updateSPDisplay(skillId, skillLevels);
           updateTotalSP();
+          saveBuildSkillSelection();
         };
 
         function updateSPDisplay(skillId, skillLevels) {
@@ -401,6 +426,7 @@ document.addEventListener("DOMContentLoaded", function () {
               drawAllSkills();
               updateSPDisplay(skillId, skillLevels);
               updateTotalSP();
+              saveBuildSkillSelection();
             }
           });
         };
@@ -424,6 +450,7 @@ document.addEventListener("DOMContentLoaded", function () {
                   drawAllSkills();
                   updateSPDisplay(skillId, skillLevels);
                   updateTotalSP();
+                  saveBuildSkillSelection();
                 }
                 return;
               }
@@ -455,6 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 drawAllSkills();
                 updateSPDisplay(skillId, skillLevels);
                 updateTotalSP();
+                saveBuildSkillSelection();
               }
             }
           });

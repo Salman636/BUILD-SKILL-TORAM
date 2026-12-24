@@ -42,6 +42,15 @@
             <span class="close">&times;</span>
             <h2>Atur Combo</h2>
             <p>Silakan pilih skill untuk combo ini.</p>
+            <div class="combo-skill-source">
+                <label for="comboSkillSource">Sumber Skill</label>
+                <select id="comboSkillSource">
+                    <option value="all">Semua Skill</option>
+                    <option value="build">Hanya Skill dari Build (Level &gt; 0)</option>
+                </select>
+                <button type="button" id="refreshBuildSkills">Refresh Build</button>
+                <span id="buildSkillCount" aria-live="polite"></span>
+            </div>
             <div class="popup-skill">
                 <div class="skill-name">
                     <input type="text" id="searchInput" placeholder="Cari Skill...">

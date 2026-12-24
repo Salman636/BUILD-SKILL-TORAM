@@ -488,6 +488,43 @@ main.combo-main {
     cursor: pointer;
 }
 
+
+/* Sumber daftar skill untuk Combo Set */
+.combo-skill-source {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 16px;
+    color: var(--lc-text);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+}
+
+.combo-skill-source select,
+.combo-skill-source button {
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid var(--lc-border);
+    border-radius: 8px;
+    color: var(--lc-text);
+    background: #111a26;
+    font-family: inherit;
+}
+
+.combo-skill-source button {
+    cursor: pointer;
+}
+
+.combo-skill-source button:hover {
+    border-color: var(--lc-accent, #4b91c9);
+}
+
+#buildSkillCount {
+    color: #9ba9b8;
+    font-size: 12px;
+}
+
 /* =====================================================
    7. SKILL SEARCH
 ===================================================== */
@@ -1173,4 +1210,108 @@ body.popup-open #attrPopup {
     .combo-footer {
         display: none !important;
     }
+}
+
+/* Combo skill picker: kategori ringkas di kiri, daftar skill di kanan */
+.popup-skill {
+    display: grid;
+    grid-template-columns: minmax(145px, 23%) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    width: 100%;
+    max-height: min(58vh, 560px);
+    overflow: hidden;
+    white-space: normal;
+    padding: 0 6px 10px 0;
+}
+.popup-skill .skill-name {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+}
+#searchInput {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 10px;
+}
+#skillList {
+    display: block !important;
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(min(58vh, 560px) - 48px);
+    min-height: 180px;
+    margin: 0;
+    padding: 7px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+#skillList li { margin: 3px 0; }
+#skillList a {
+    display: block;
+    padding: 5px 6px;
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 1.25;
+    white-space: normal;
+}
+#skillList a.selected,
+#skillList a:hover {
+    color: var(--lc-text);
+    background: rgba(57, 140, 255, .18);
+}
+.popup-skill .skill-img {
+    display: block;
+    box-sizing: border-box;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: calc(min(58vh, 560px));
+    max-height: min(58vh, 560px);
+    margin: 0;
+    padding: 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid var(--lc-border);
+    border-radius: 10px;
+    background: rgba(10, 16, 24, .35);
+}
+.popup-skill .canvasContainer {
+    display: none;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    overflow: visible;
+}
+.popup-skill .canvasContainer.active { display: block; }
+.popup-skill .canvasContainer h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+.popup-skill .generated-skill-list,
+.popup-skill .search-result-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 8px;
+}
+.popup-skill .skill-img.searching #canvas_Search { display: block; }
+@media (max-width: 600px) {
+    .popup-skill {
+        grid-template-columns: minmax(105px, 30%) minmax(0, 1fr);
+        gap: 8px;
+        max-height: 55vh;
+    }
+    #skillList { height: calc(55vh - 48px); }
+    .popup-skill .skill-img {
+        height: 55vh;
+        max-height: 55vh;
+    }
+    #skillList a { font-size: 10px; padding: 5px 3px; }
 }

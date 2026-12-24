@@ -36,6 +36,83 @@ document.querySelectorAll("#skillList a").forEach((link) => {
 
 const links = document.querySelectorAll("#skillList a");
 const containers = document.querySelectorAll(".canvasContainer");
+const COMBO_BUILD_STORAGE_KEY = "toramBuildSkillSelection";
+let comboSkillSource = "all";
+let selectedSkillCategory = "all";
+let savedBuildSkillSelection = readBuildSkillSelection();
+
+function readBuildSkillSelection() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(COMBO_BUILD_STORAGE_KEY) || "null");
+        return saved && saved.skills && typeof saved.skills === "object" ? saved.skills : {};
+    } catch (error) {
+        console.warn("Data Build Skill tidak dapat dibaca:", error);
+        return {};
+    }
+}
+
+function normalizeSkillSrc(src) {
+    if (!src) return "";
+    try {
+        return new URL(src, window.location.origin).pathname;
+    } catch (_) {
+        return String(src).split("?")[0];
+    }
+}
+
+function getComboSkillsForCategory(category) {
+    const categorySkills = skills[category] || [];
+    if (comboSkillSource !== "build") return categorySkills;
+
+    return categorySkills.filter((skill) => {
+        const src = normalizeSkillSrc(skill.src);
+        return Number(savedBuildSkillSelection[src] || savedBuildSkillSelection[skill.src] || 0) > 0;
+    });
+}
+
+function updateBuildSkillCount() {
+    const count = Object.values(savedBuildSkillSelection)
+        .filter((level) => Number(level) > 0).length;
+    const label = document.getElementById("buildSkillCount");
+    if (label) label.textContent = `${count} skill tersedia dari Build`;
+}
+
+function refreshVisibleComboSkills() {
+    const query = document.getElementById("searchInput")?.value.trim() || "";
+    if (query) {
+        document.getElementById("searchInput").dispatchEvent(new Event("input", { bubbles: true }));
+        return;
+    }
+    renderVisibleComboSkills();
+}
+
+window.getComboSkillsForCategory = getComboSkillsForCategory;
+
+const comboSkillSourceSelect = document.getElementById("comboSkillSource");
+comboSkillSourceSelect?.addEventListener("change", () => {
+    comboSkillSource = comboSkillSourceSelect.value;
+    refreshVisibleComboSkills();
+});
+
+document.getElementById("refreshBuildSkills")?.addEventListener("click", () => {
+    savedBuildSkillSelection = readBuildSkillSelection();
+    updateBuildSkillCount();
+    refreshVisibleComboSkills();
+});
+updateBuildSkillCount();
+
+// Klik kategori di sisi kiri untuk memfilter daftar skill di sisi kanan.
+document.querySelectorAll("#skillList a").forEach((link) => {
+    link.addEventListener("click", (event) => {
+        event.preventDefault();
+        selectedSkillCategory = link.getAttribute("href").slice(1);
+        const search = document.getElementById("searchInput");
+        if (search) search.value = "";
+        document.querySelector(".skill-img")?.classList.remove("searching");
+        document.querySelectorAll("#skillList a").forEach((item) => item.classList.toggle("selected", item === link));
+        renderVisibleComboSkills();
+    });
+});
 
 // ===================== HELPER TAMPILAN SKILL =====================
 function createSkillList(className) {
@@ -162,6 +239,10 @@ function setSlotSkill(slot, src, alt, imgBeforeAttr) {
 function openComboPopup(combo) {
     activeComboId = combo.id;
     popup.style.display = "block";
+    const search = document.getElementById("searchInput");
+    if (search) search.value = "";
+    selectedSkillCategory = "all";
+    renderAllComboSkills();
     popup.querySelector("h2").textContent = "Atur " + activeComboId;
     popup.querySelector("p").textContent = "Silakan pilih skill untuk " + activeComboId + ".";
 
@@ -207,29 +288,43 @@ function openComboPopup(combo) {
     });
 }
 
-// ===================== DAFTAR SKILL (KLIK KATEGORI) =====================
-links.forEach((link) => {
-    link.addEventListener("click", function (e) {
-        e.preventDefault();
-        containers.forEach((c) => c.classList.remove("active"));
+// ===================== TAMPILKAN SKILL BERDASARKAN KATEGORI =====================
+function renderVisibleComboSkills() {
+    const query = document.getElementById("searchInput")?.value.trim() || "";
+    if (query) return;
 
-        const id = this.getAttribute("href").substring(1);
-        const target = document.getElementById("canvas_" + id);
-        if (!target) return;
-        target.classList.add("active");
+    containers.forEach((container) => {
+        const category = container.id.replace("canvas_", "");
+        if (!skills[category]) return;
 
-        if (target.querySelector(".generated-skill-list") || !skills[id]) return;
+        container.classList.remove("active");
+        container.querySelector(".generated-skill-list")?.remove();
+        if (selectedSkillCategory !== "all" && selectedSkillCategory !== category) return;
 
         const list = createSkillList("generated-skill-list");
-        skills[id].forEach((skill) => {
+        const availableSkills = getComboSkillsForCategory(category);
+        availableSkills.forEach((skill) => {
             const name = document.createElement("span");
             name.textContent = skill.name;
-            Object.assign(name.style, { fontSize: "16px", fontWeight: "600" });
+            Object.assign(name.style, { fontSize: "14px", fontWeight: "600" });
             list.appendChild(createSkillRow(skill, name));
         });
-        target.appendChild(list);
+        if (list.children.length) {
+            container.appendChild(list);
+            container.classList.add("active");
+        }
     });
-});
+}
+
+// Alias agar pemanggilan lama tetap kompatibel.
+function renderAllComboSkills() {
+    selectedSkillCategory = "all";
+    document.querySelectorAll("#skillList a").forEach((item) => item.classList.remove("selected"));
+    renderVisibleComboSkills();
+}
+
+// Saat popup dibuka, tampilkan semua kategori sekaligus.
+renderAllComboSkills();
 
 // ===================== PILIH SKILL -> MASUK SLOT =====================
 document.addEventListener("click", (e) => {

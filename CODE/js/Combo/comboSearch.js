@@ -36,11 +36,14 @@ searchInput.addEventListener("input", function () {
     // Kosong -> kembali ke tampilan normal
     if (!query) {
         searchResultContainer.classList.remove("active");
+        document.querySelector(".skill-img")?.classList.remove("searching");
         skillListEl.style.display = "";
+        if (typeof renderVisibleComboSkills === "function") renderVisibleComboSkills();
         return;
     }
 
     skillListEl.style.display = "none";
+    document.querySelector(".skill-img")?.classList.add("searching");
     containers.forEach((c) => c.classList.remove("active"));
     searchResultContainer.classList.add("active");
     searchResultContainer.querySelector(".search-result-list")?.remove();
@@ -50,7 +53,10 @@ searchInput.addEventListener("input", function () {
     let found = 0;
 
     for (const category in skills) {
-        skills[category].forEach((skill) => {
+        const availableSkills = typeof getComboSkillsForCategory === "function"
+            ? getComboSkillsForCategory(category)
+            : skills[category];
+        availableSkills.forEach((skill) => {
             if (!skill.name.toLowerCase().includes(query)) return;
             found++;
             resultList.appendChild(createSearchRow(skill, category, regex));
