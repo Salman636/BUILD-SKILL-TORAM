@@ -125,20 +125,17 @@ function createSkillList(className) {
 // Satu baris skill: ikon + isi (nama / nama dengan label)
 function createSkillRow(skill, content) {
     const item = document.createElement("div");
-    Object.assign(item.style, { display: "flex", alignItems: "center", gap: "15px" });
+    item.className = "combo-skill-row";
+    item.dataset.skillName = skill.name;
+    item.dataset.skillSrc = skill.src;
 
     const bg = document.createElement("div");
-    Object.assign(bg.style, {
-        width: "50px", height: "50px",
-        backgroundImage: `url('${IMG.attrOff}')`, backgroundSize: "cover",
-        display: "flex", justifyContent: "center", alignItems: "center",
-        cursor: "pointer",
-    });
+    bg.className = "combo-skill-icon-wrap";
 
     const img = document.createElement("img");
     img.src = skill.src;
     img.alt = skill.name;
-    img.style.width = img.style.height = "40px";
+    img.className = "combo-skill-icon";
 
     bg.appendChild(img);
     item.append(bg, content);
@@ -328,10 +325,12 @@ renderAllComboSkills();
 
 // ===================== PILIH SKILL -> MASUK SLOT =====================
 document.addEventListener("click", (e) => {
-    const skillImg = e.target;
-    if (skillImg.tagName !== "IMG" || !skillImg.closest(".canvasContainer")) return;
+    const skillRow = e.target.closest(".combo-skill-row");
+    if (!skillRow || !skillRow.closest(".canvasContainer")) return;
 
-    const name = skillImg.alt;
+    const skillImg = skillRow.querySelector(".combo-skill-icon");
+    if (!skillImg) return;
+    const name = skillRow.dataset.skillName || skillImg.alt;
 
     if ([...document.querySelectorAll(".combo-display .display-skill img")].some((img) => img.alt === name)) {
         alert("Skill ini sudah ada di combo ini!");

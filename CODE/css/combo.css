@@ -1315,3 +1315,90 @@ body.popup-open #attrPopup {
     }
     #skillList a { font-size: 10px; padding: 5px 3px; }
 }
+
+/* Tampilan skill dikembalikan lebih sederhana: tanpa kotak/border per skill.
+   Seluruh baris tetap menjadi area klik, termasuk gambar dan nama. */
+.popup-skill .generated-skill-list,
+.popup-skill .search-result-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 8px;
+}
+.popup-skill .combo-skill-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 64px;
+    box-sizing: border-box;
+    padding: 5px 2px;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    white-space: normal;
+    transition: background .15s ease;
+}
+.popup-skill .combo-skill-row:hover {
+    background: rgba(57, 140, 255, .10);
+}
+.popup-skill .combo-skill-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    background-image: url("../../IMG/SKILL/back-off.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+.popup-skill .combo-skill-icon {
+    display: block;
+    width: 46px;
+    height: 46px;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    flex: 0 0 auto;
+    pointer-events: none;
+}
+.popup-skill .combo-skill-row > span,
+.popup-skill .combo-skill-row > div:not(.combo-skill-icon-wrap) {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 14px !important;
+    line-height: 1.4;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    cursor: pointer;
+}
+@media (max-width: 600px) {
+    .popup-skill .generated-skill-list,
+    .popup-skill .search-result-list { gap: 6px; }
+    .popup-skill .combo-skill-row {
+        min-height: 56px;
+        gap: 9px;
+        padding: 4px 2px;
+    }
+    .popup-skill .combo-skill-icon-wrap {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+    }
+    .popup-skill .combo-skill-icon {
+        width: 44px;
+        height: 44px;
+    }
+    .popup-skill .combo-skill-row > span,
+    .popup-skill .combo-skill-row > div:not(.combo-skill-icon-wrap) {
+        font-size: 13px !important;
+    }
+}
