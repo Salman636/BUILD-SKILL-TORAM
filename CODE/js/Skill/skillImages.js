@@ -543,6 +543,10 @@ const skillImages = {
     { src: "/IMG/SKILL/OTHER_SKILL/ALCHEMY/synthesizeeq.png", x: 5, y: 3 },
     { src: "/IMG/SKILL/OTHER_SKILL/ALCHEMY/synthesizeeq.png", x: 6, y: 3 },
     { src: "/IMG/SKILL/OTHER_SKILL/ALCHEMY/processmaterials.png", x: 1, y: 3 },
+    { src: "/IMG/SKILL/OTHER_SKILL/ALCHEMY/chromatic.png", x: 3, y: 4 },
+    { src: "/IMG/SKILL/OTHER_SKILL/ALCHEMY/chromatic.png", x: 4, y: 4 },
+    { src: "/IMG/SKILL/OTHER_SKILL/ALCHEMY/chromatic.png", x: 5, y: 4 },
+    { src: "/IMG/SKILL/OTHER_SKILL/ALCHEMY/chromatic.png", x: 6, y: 4 },
   ],
   Tamer: [
     { src: "/IMG/SKILL/OTHER_SKILL/TAMER/taming.png", x: 1, y: 1 },
